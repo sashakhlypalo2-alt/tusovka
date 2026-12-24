@@ -385,13 +385,27 @@ async function fireNet() {
         db.ref(r.path + '/msgs').orderByChild('t').endAt(Date.now() - 6912e5).limitToFirst(40).get().then(s => s.forEach(c => { c.ref.remove().catch(() => {}); })).catch(() => {});
       }).catch(bad); return () => { dead = true; off.forEach(f => f()); };
     }
-  }; return N;
+  };
+  // спільний Київ: here — хто зараз у місті, live — де стоїть
+  let cur = null, last = null; const here = db.ref('here'), pos = db.ref('live');
+  const arm = () => { if (!cur) return; const e = x => cur && cur.bad(wrap(x)); here.child(uid).onDisconnect().remove(); pos.child(uid).onDisconnect().remove(); here.child(uid).set(NOW).catch(e); if (last) pos.child(uid).set(last).catch(e); };
+  db.ref('.info/connected').on('value', v => { if (v.val()) arm(); });
+  N.live = {
+    count: cb => here.on('value', v => cb(v.numChildren()), () => {}),
+    async join(add, del, bad) {
+      const me1 = cur = { bad }; last = null; try { if ((await wait(here.get(), 9000)).numChildren() >= 20) { cur = null; return bad(fail('full')); } } catch (e) { if (cur === me1) { cur = null; bad(wrap(e)); } return; } if (cur !== me1) return;
+      const up = v => v.key !== uid && add(v.key, v.val()), dn = v => del(v.key), e = x => bad(wrap(x)); pos.on('child_added', up, e); pos.on('child_changed', up, () => {}); pos.on('child_removed', dn, () => {}); me1.off = () => { pos.off('child_added', up); pos.off('child_changed', up); pos.off('child_removed', dn); }; arm();
+    },
+    push(s) { last = { ...s, t: NOW }; if (cur && cur.off) pos.child(uid).set(last).catch(() => {}); },
+    leave() { if (!cur) return; if (cur.off) cur.off(); cur = null; last = null; for (const r of [here, pos]) { r.child(uid).onDisconnect().cancel(); r.child(uid).remove().catch(() => {}); } }
+  };
+  return N;
 }
 
 // ---------- запуск ----------
 let net = null, lib = cache.lib || [], filter = cache.filter !== false, view = '', off = null, cur = null, why = null, wake;
 const ready = new Promise(r => wake = r);
-const SOC = window.SOC = { name: cache.name || '', progress: null, ready, push };
+const SOC = window.SOC = { name: cache.name || '', progress: null, ready, push, get live() { return net && SOC.name ? net.live : null; }, clean: s => clean(s) };
 let pend = null, pushT = 0;
 function push(p) { pend = p; if (net && SOC.name && !pushT) pushT = setTimeout(async () => { pushT = 0; const q = pend; pend = null; if (q) try { await net.progress(q); } catch (e) {} }, 5000); }
 const wait = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(fail('net')), ms))]);
@@ -402,7 +416,7 @@ async function connect() {
     const n = window.claude && claude.use ? await wait(claudeNet(), 20000) : window.FB_CONFIG && window.firebase ? await fireNet() : window.io ? serverNet() : null; if (!n) throw fail('off');
     const p = await wait(n.connect(), 15000); net = n; lib = p.lib || []; SOC.progress = p.progress || null;
     if (p.name) setName(p.name); else if (cache.name) try { await n.claim(cache.name); } catch (e) { if (e.why === 'taken') { SOC.name = ''; delete cache.name; showName(); $('nmS').textContent = `Ім'я вже зайняв інший гравець. Придумай нове.`; } }
-    cache.lib = lib; keep(); if (pend) push(pend); if (view === 'off') choose();
+    cache.lib = lib; keep(); if (pend) push(pend); if (view === 'off') choose(); if (n.live && !n.live.on1) { n.live.on1 = 1; n.live.count(c => $('count').textContent = c); }
     why = null;
   } catch (e) { net = null; why = e.why || 'net'; }
   wake();
@@ -871,7 +885,7 @@ function office() {
   for (const z of [Z - 12.8, Z - 8.6]) { const v = van(); v.position.set(86.2, .14, z); v.rotation.y = -PI / 2; scene.add(v); solid(86.2, z, 5.4, 2.1, 2.6); }
   return { tick(t, d) { if (d < 30) { w.limbs[2].rotation.x = -.7 + Math.sin(t * 5) * .15; w.limbs[3].rotation.x = d < 16 ? -2.7 + Math.sin(t * 8) * .25 : -.6; } } };
 }
-return { van, office, parcel, YARD, spot: { x: 89.2, z: YARD.z }, slots: [-41, -37, -33, -29].map(z => [85.6, z]),
+return { van, office, parcel, shared: q => q === (body && body.geometry) || q === (wheelG && wheelG.geometry), YARD, spot: { x: 89.2, z: YARD.z }, slots: [-41, -37, -33, -29].map(z => [85.6, z]),
   dest: [['Михайлівський собор', -98, -83.4], ['Поділ', 40, -83.4], ['Софія Київська', -44, -83.4], ['Золоті ворота', -83.4, -37.5], ['Хрещатик', -12.8, -24], ['Майдан Незалежності', 12.8, -47], ['Автосалон', -83.4, 52], ['Парк Шевченка', -12.8, 30], ['Червоний корпус', -66.6, 37.5], ['Багатоповерхівки', -40, 83.4], ['Телевежа', -112, 83.4], ['Батьківщина-мати', 84.4, 112], ['Лаврська дзвіниця', 84.4, 60], ['Набережний квартал', 44, 141.6], ['Магазин на Хрещатику', 12.8, 46]],
   who: [['f', 'Оля'], ['m', 'Макс'], ['f', 'Соломія'], ['m', 'Назар'], ['f', 'Злата'], ['m', 'Данило'], ['f', 'Марічка'], ['m', 'Остап'], ['f', 'Поліна'], ['m', 'пан Степан']], what: ['самокат', 'кросівки', 'торт', 'навушники', 'іграшка для кота', 'книжки', 'вишиванка', 'кактус', 'гітара', 'набір фарб', 'піца-піч', 'новорічні іграшки'] };
 };
@@ -887,6 +901,7 @@ const B = { x0: -168, x1: 128, z0: -168, z1: 168 };
 // значки намальовано в квадраті 24×24
 const KINDS = {
   goal: { c: '#e2322d', n: 'Ціль', d: 'M12 3l2.7 5.6 6.1.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100L3.200 9.400l6.100-.8z' },
+  friend: { c: '#e0479e', n: 'Гравці', d: 'M12 3.500a4.200 4.200 0 1 1 0 8.400a4.200 4.200 0 1 1 0-8.400zM4 20.500c0-4.800 3.500-7.300 8-7.300s8 2.500 8 7.300z' },
   quest: { c: '#ffc91f', ink: INK, n: 'Завдання', d: 'M10 3h4l-.7 11h-2.600zM10.200 16.500h3.600v3.600h-3.600z' },
   work: { c: '#ff7a35', n: 'Робота', d: 'M3 7l9-4 9 4-9 4zM3 9l8 3.600V21l-8-3.800zM21 9l-8 3.600V21l8-3.800z' },
   shop: { c: '#0a5fd6', n: 'Магазини', d: 'M5 8h14l1.200 12.500H3.800zM8 8a4 4 0 0 1 8 0h-1.900a2.100 2.100 0 0 0-4.200 0z' },
@@ -938,12 +953,12 @@ function paint() {
   // гравець
   k.save(); k.translate(X(me.x), Z(me.z)); k.fillStyle = 'rgba(31,116,240,.22)'; k.beginPath(); k.arc(0, 0, 25, 0, 7); k.fill(); k.rotate(PI - me.h); k.beginPath(); k.moveTo(0, -16); k.lineTo(11, 11); k.lineTo(0, 5); k.lineTo(-11, 11); k.closePath(); k.fillStyle = '#1f74f0'; k.strokeStyle = '#fff'; k.lineWidth = 3.5; k.stroke(); k.fill(); k.restore();
 }
-const rank = i => i === sel ? 9 : { goal: 8, work: 6, quest: 5, shop: 4, home: 3, place: 2, car: 1 }[i.k] || 0;
+const rank = i => i === sel ? 9 : { goal: 8, friend: 7, work: 6, quest: 5, shop: 4, home: 3, place: 2, car: 1 }[i.k] || 0;
 
 // ---------- картка внизу ----------
 function pick(it) {
   sel = it; const c = $('mpCard'); c.hidden = !it; if (it) { if (Z(it.z) > H - 320) cz += (Z(it.z) - H + 320) / s; if (X(it.x) > W - 70) cx += 70 / s; } draw(); if (!it) return; const me = M.me(), way = M.way(), mine = way && it.k === 'goal' && it.way; $('mpK').textContent = it.pt ? 'Точка на мапі' : KINDS[it.k].n; $('mpK').style.background = KINDS[it.k].c; $('mpK').style.color = KINDS[it.k].ink || '#fff'; $('mpN').textContent = it.n; $('mpT').textContent = it.t || ''; $('mpT').hidden = !it.t; const g = it.go || [it.x, it.z]; $('mpD').textContent = `Дорогою ${route(me.x, me.z, ...g).len} м`;
-  $('mpGo').textContent = mine ? 'Прибрати мітку' : 'Прокласти маршрут'; $('mpGo').hidden = it.k === 'goal' && !it.way; $('mpGo').onclick = () => { if (mine) { M.setWay(null); refresh(); pick(null); } else { M.setWay({ x: g[0], z: g[1], n: it.n }); close(); } };
+  $('mpGo').textContent = mine ? 'Прибрати мітку' : 'Прокласти маршрут'; $('mpGo').hidden = it.k === 'goal' && !it.way; $('mpGo').onclick = () => { if (mine) { M.setWay(null); refresh(); pick(null); } else { M.setWay({ x: g[0], z: g[1], n: it.n, id: it.id }); close(); } };
 }
 function refresh() { items = M.items(); const w = M.way(), t = M.target(); if (w) items.push({ k: 'goal', way: 1, n: w.n, t: 'Твоя мітка. Стрілка веде сюди.', x: w.x, z: w.z }); else if (t) items.push({ k: 'goal', n: t[2], t: t[3], x: t[0], z: t[1] }); draw(); }
 function chips() { const have = new Set(items.map(i => i.k)); $('mpF').replaceChildren(...Object.keys(KINDS).filter(q => q !== 'goal' && have.has(q)).map(q => { const b = document.createElement('button'), i = document.createElement('i'); b.type = 'button'; i.style.background = KINDS[q].c; b.append(i, KINDS[q].n); b.setAttribute('aria-pressed', !off.has(q)); b.onclick = () => { off.has(q) ? off.delete(q) : off.add(q); b.setAttribute('aria-pressed', !off.has(q)); if (sel && off.has(sel.k)) pick(null); draw(); }; return b; })); }
@@ -969,7 +984,7 @@ const up = e => {
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 $('mpX').onclick = close; $('mpP').onclick = () => zoom(1.5); $('mpM').onclick = () => zoom(1 / 1.5); $('mpMe').onclick = here; $('mpC').onclick = () => { refresh(); pick(null); }; addEventListener('resize', size);
 function key(c) { if (c === 'KeyM' || c === 'Escape') return close(); const d = 60 / s; if (c === 'ArrowLeft') cx -= d; if (c === 'ArrowRight') cx += d; if (c === 'ArrowUp') cz -= d; if (c === 'ArrowDown') cz += d; if (c === 'Equal' || c === 'NumpadAdd') zoom(1.4); if (c === 'Minus' || c === 'NumpadSubtract') zoom(1 / 1.4); fix(); draw(); }
-return { open, close, key, route, get on() { return on; }, debug: { get hits() { return hits; }, get view() { return [cx, cz, s]; } } };
+return { open, close, key, route, touch(more) { if (!on) return; if (more && !(sel && !sel.id)) { const q = sel && sel.id; refresh(); chips(); if (q && !items.includes(sel)) pick(null); } draw(); }, get on() { return on; }, debug: { get hits() { return hits; }, get view() { return [cx, cz, s]; } } };
 };
 
 </script>
@@ -1024,6 +1039,60 @@ w.addEventListener('pointermove', e => { if (grab && e.pointerId === grab.id) S.
 $('drive').addEventListener('contextmenu', e => e.preventDefault());
 function key(c) { if (c === 'KeyR') shift(-S.gear); }
 return { S, physics, paint, reset, free, key, shift, sound };
+};
+
+</script>
+<script>
+/* Тусовка UA — спільний Київ: інші гравці на вулицях і на мапі.
+   Зв'язок дає social.js (SOC.live). Без нього гра просто лишається для одного. */
+window.makeLive = L => {
+const { K } = L, { T, scene } = K, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), MAX = 20, all = new Map();
+let link = null, on = false, sent = '', at = 0, said = 0, ver = 0, px = 0, pz = 0, pt = 0, sp = 0;
+const num = (v, a, b) => clamp(Number(v) || 0, a, b), wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+function tag(name) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = 384; c.height = 80; k.font = '800 40px Rubik,system-ui,sans-serif'; const w = Math.min(372, k.measureText(name).width + 44);
+  k.fillStyle = 'rgba(11,35,80,.86)'; k.beginPath(); const x = 192 - w / 2, r = 28; k.moveTo(x + r, 8); k.arcTo(x + w, 8, x + w, 72, r); k.arcTo(x + w, 72, x, 72, r); k.arcTo(x, 72, x, 8, r); k.arcTo(x, 8, x + w, 8, r); k.fill(); k.fillStyle = '#ffd21f'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(name, 192, 42, 340);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, transparent: true, toneMapped: false, fog: false })); s.renderOrder = 9; return s;
+}
+const drop = m => { if (!m) return; scene.remove(m); m.traverse(o => { if (o.geometry && !L.shared(o.geometry)) o.geometry.dispose(); if (o.isSprite) { o.material.map.dispose(); o.material.dispose(); } }); };
+function free(o) { const c = o.pid >= 0 && L.parked(o.pid); if (c && c.busy === o.id) { c.busy = null; c.m.visible = true; } o.pid = -1; }
+function put(id, d) {
+  if (!d || typeof d !== 'object') return; let o = all.get(id); const x = num(d.x, -170, 120), z = num(d.z, -170, 170), h = num(d.h, -99, 99);
+  if (!o) {
+    if (all.size >= MAX - 1) return; o = { id, x, z, h, t: 0, pid: -1, look: '', ride: '', item: { k: 'friend', id, n: '', t: '', x, z } }; all.set(id, o); ver++; o.fresh = 1;
+  }
+  const n = L.clean(String(d.n || 'Гравець').slice(0, 16)); if (n !== o.n) { drop(o.tag); o.n = o.item.n = n; o.tag = tag(n); scene.add(o.tag); }
+  if (o.fresh) { o.fresh = 0; if (on) { L.toast(`У Києві з'явився гравець: ${n}`); L.beep([660, 880]); } }
+  const look = [d.g === 'f' ? 'f' : 'm', String(d.o || '').slice(0, 40)].join('/'); if (look !== o.look) { drop(o.body); o.look = look; const [hat, shirt, shoes, job] = String(d.o || '').split('|'); o.body = L.person(d.g === 'f' ? 'f' : 'm', { hat, shirt, shoes, job }); scene.add(o.body); }
+  const car = d.m ? [String(d.c), String(d.k), num(d.i, -1, 30)].join('/') : ''; if (car !== o.ride) {
+    drop(o.car); o.car = null; free(o); o.ride = car;
+    if (car) { o.car = L.car(String(d.c), /^#[0-9a-f]{6}$/i.test(d.k) ? d.k : '#d9dde2'); scene.add(o.car); const i = Math.round(num(d.i, -1, 30)), c = i >= 0 && L.parked(i); if (c && !c.busy && c !== L.ride()) { c.busy = id; c.m.visible = false; o.pid = i; } }
+  }
+  Object.assign(o, { tx: x, tz: z, th: h, v: num(d.v, -40, 40), room: !!d.r, got: performance.now() }); if (Math.hypot(x - o.x, z - o.z) > 25) Object.assign(o, { x, z, h });
+}
+function gone(id, quiet) { const o = all.get(id); if (!o) return; free(o); drop(o.body); drop(o.car); drop(o.tag); all.delete(id); ver++; if (!quiet && on) L.toast(`${o.n}: вихід із Києва`); }
+function start() {
+  link = L.link(); if (!link || on) return; on = true; sent = ''; at = 0; pt = 0;
+  link.join(put, id => gone(id), e => { if (e.why === 'full') L.toast('У Києві вже 20 гравців. Поки що граєш без інших.'); else if (e.why === 'rules' && !said) { said = 1; L.toast('Спільний Київ ще не ввімкнено: власнику гри треба вставити нові правила у Firebase.'); } });
+}
+function stop() { if (!on) return; on = false; link.leave(); for (const id of [...all.keys()]) gone(id, true); }
+function send(now) {
+  const s = L.state(), dt = (now - pt) / 1000; if (dt > .09) { const d = pt ? Math.hypot(s.x - px, s.z - pz) / dt : 0; sp = d > 40 ? 0 : d; px = s.x; pz = s.z; pt = now; } if (!s.m) s.v = sp < .3 ? 0 : sp;
+  for (const k of ['x', 'z', 'h', 'v']) s[k] = Math.round(s[k] * 100) / 100; const n = all.size, gap = n ? clamp(150 + n * 25, 175, 600) : 3000, txt = JSON.stringify(s); if (now - at < gap || (txt === sent && now - at < 8000)) return; at = now; sent = txt; link.push(s);
+}
+function tick(dt) {
+  const now = performance.now(); if (!on) { if (now - pt > 3000) { pt = now; start(); } return; } send(now); const p = L.me();
+  for (const o of all.values()) {
+    const age = (now - o.got) / 1000, lead = Math.min(age, .5); if (age > 30) { gone(o.id, true); continue; }
+    const gx = clamp(o.tx + Math.sin(o.th) * o.v * lead, -165, 112), gz = clamp(o.tz + Math.cos(o.th) * o.v * lead, -165, 165), k = Math.min(1, dt * 9), ox = o.x, oz = o.z; o.x += (gx - o.x) * k; o.z += (gz - o.z) * k; o.h += wrapA(o.th - o.h) * k; o.item.x = o.x; o.item.z = o.z; o.item.t = o.room ? 'Зараз у квартирі.' : o.ride ? 'Їде машиною.' : 'Гуляє містом.';
+    const d = Math.hypot(o.x - p.x, o.z - p.z), far = d > 190 || o.room || L.inside(), walk = Math.hypot(o.x - ox, o.z - oz) / Math.max(dt, .001);
+    o.body.visible = !far && !o.ride; if (o.car) { o.car.visible = !far; o.car.position.set(o.x, .06, o.z); o.car.rotation.y = o.h; if (o.car.userData.roll) o.car.userData.roll(o.v, dt, 0); }
+    if (o.body.visible) { o.t += walk * dt * 1.55; o.body.position.set(o.x, .1, o.z); o.body.rotation.y = o.h; o.body.walk(o.t, walk > .4 ? .4 + Math.min(walk, 12) * .05 : 0); }
+    const c = o.pid >= 0 && L.parked(o.pid); if (c && c.busy === o.id) { c.x = o.x; c.z = o.z; c.h = o.h; }
+    o.tag.visible = !far && d < 120; const q = clamp(d * .058, .5, 4.2); o.tag.scale.set(q * 4.8, q, 1); o.tag.position.set(o.x, (o.ride ? 2.5 : 2.35) + q * .55, o.z);
+  }
+}
+return { start, stop, tick, get list() { return [...all.values()]; }, get size() { return all.size; }, get ver() { return ver; }, get on() { return on; }, get: id => all.get(id) };
 };
 
 </script>
@@ -1100,7 +1169,7 @@ function carMesh(type, col) {
 const cars = [];
 function addCar(type, col, x, z, h, extra) {
   const m = type === 'van' ? post.van() : carMesh(type, col); m.position.set(x, .06, z); m.rotation.y = h; scene.add(m);
-  const c = { m, type, x, z, h, v: 0, ...extra }; cars.push(c); return c;
+  const c = { m, type, col: col || '#ffffff', x, z, h, v: 0, ...extra }; cars.push(c); return c;
 }
 const loops = [], peds = [], coins = [];
 function rect(x0, x1, z0, z1, rev) { const p = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]; return rev ? p.reverse() : p; }
@@ -1142,7 +1211,7 @@ const ITEMS = {
 
 // ---------- стан ----------
 const P = { x: 13.5, z: 6, y: .1, vy: 0, h: PI, v: 0, t: 0 };
-let me, ride = null, mine = null, quest = null, cat, beam, bang = [], yaw = 0, pitch = .3, lastDrag = -9, running = false, paused = false, ready = false, now = 0, act = null, camD = 7, room = null, roomOf = null, stage = null, picking = false, post = null, desk = null, job = null, client = null, way = null, gmap = null, drv = null;
+let me, ride = null, mine = null, quest = null, cat, beam, bang = [], yaw = 0, pitch = .3, lastDrag = -9, running = false, paused = false, ready = false, now = 0, act = null, camD = 7, room = null, roomOf = null, stage = null, picking = false, post = null, desk = null, job = null, client = null, way = null, gmap = null, drv = null, live = null;
 const keys = {}, stick = { x: 0, y: 0, id: null };
 
 function dress() {
@@ -1174,7 +1243,7 @@ function init() {
   cat = mesh(c); cat.visible = false; scene.add(cat);
   beam = new T.Mesh(new T.CylinderGeometry(2.4, 2.4, 40, 20, 1, true), new T.MeshBasicMaterial({ color: '#ffd21f', transparent: true, opacity: .34, side: T.DoubleSide, depthWrite: false, fog: false })); beam.visible = false; scene.add(beam);
   // машини, у які можна сісти
-  for (const [t, col, x, z, h] of [['city', '#e23b3b', 9, 14, 0], ['city', '#2f7de0', 9, -56, 0], ['taxi', '#ffd21f', -9, -30, PI], ['city', '#35a35a', -9, 48, PI], ['suv', '#f4f4f4', 80.6, 24, 0], ['city', '#ef7f1a', -80.6, 22, PI], ['taxi', '#ffd21f', -80.6, -58, PI], ['city', '#8d5bd0', 40, 80.6, PI / 2], ['city', '#28b0b8', -40, -80.6, -PI / 2]]) addCar(t, col, x, z, h);
+  for (const [t, col, x, z, h] of [['city', '#e23b3b', 9, 14, 0], ['city', '#2f7de0', 9, -56, 0], ['taxi', '#ffd21f', -9, -30, PI], ['city', '#35a35a', -9, 48, PI], ['suv', '#f4f4f4', 80.6, 24, 0], ['city', '#ef7f1a', -80.6, 22, PI], ['taxi', '#ffd21f', -80.6, -58, PI], ['city', '#8d5bd0', 40, 80.6, PI / 2], ['city', '#28b0b8', -40, -80.6, -PI / 2]]) addCar(t, col, x, z, h, { pid: cars.length });
   const lane = 3.3, cols = ['#d9dde2', '#3c6fb5', '#b63a3a', '#e8c23a', '#4b8f5c', '#30343c'];
   for (const [i, j, w, d] of [[0, 0, 1, 1], [1, 0, 1, 1], [2, 0, 1, 2], [0, 1, 2, 1], [1, 1, 1, 2], [0, 2, 1, 2], [2, 2, 1, 1], [1, 3, 2, 1], [0, 0, 3, 4], [2, 3, 1, 1]]) {
     const p = rect(RX[i] + lane, RX[i + w] - lane, RZ[j] + lane, RZ[j + d] - lane), k = Math.floor(rnd() * 4), a = p[k], b = p[(k + 1) % 4], f = .3 + rnd() * .4;
@@ -1193,6 +1262,9 @@ function init() {
   }
   drv = window.makeDrive({ ride: () => ride, cars: CARS, save: () => save, store, toast, beep, audio: () => ac });
   restore(); if (save.car && !ride) callCar(true);
+  live = window.makeLive({ K, link: () => window.SOC && SOC.live, toast, beep, clean: s => window.SOC && SOC.clean ? SOC.clean(s) : s, me: () => room ? { x: 2000, z: 0 } : P, inside: () => !!room, ride: () => ride, parked: i => cars.find(c => c.pid === i), shared: q => Object.values(G).includes(q) || post.shared(q),
+    car: (t, col) => t === 'van' ? post.van() : carMesh(CARS[t] ? t : 'city', col), person: (s, o) => person(o.job ? { g: s, simple: 1, hat: 'post', shirt: '#0b9a97' } : { g: s, simple: 1, hat: o.hat, vysh: o.shirt === 'vysh', shirt: { vysh: '#fff', hoodie: '#ffd21f' }[o.shirt], shoe: o.shoes ? '#ff3b6b' : 0 }),
+    state: () => { const at = room ? outside(roomOf) : [P.x, P.z]; return { n: SOC.name, x: at[0], z: at[1], h: Math.atan2(Math.sin(P.h), Math.cos(P.h)), v: ride ? ride.v : 0, m: ride ? 1 : 0, c: ride ? ride.type : '', k: ride ? String(ride.col) : '', i: ride && ride.pid >= 0 ? ride.pid : -1, g: save.g === 'f' ? 'f' : 'm', o: [save.hat, save.shirt, save.shoes, job ? 'post' : ''].join('|'), r: room ? 1 : 0 }; } });
   $('drive').hidden = !ride;
   gmap = window.makeMap({ RX, RZ, half, solids, items: mapItems, target, me: () => P, way: () => way, setWay, pause: v => { paused = v; drv.free(); for (const k in keys) keys[k] = false; stick.x = stick.y = 0; stick.id = null; $('joy').style.cssText = ''; $('nub').style.transform = ''; } });
   $('map').onclick = openMap; $('map').onkeydown = e => { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); openMap(); } };
@@ -1294,7 +1366,7 @@ const PLACES = [
   ['Золоті ворота', 'Головна брама давнього Києва.', -104, -37.5, -84, -37.5], ['Майдан Незалежності', 'Монумент, фонтани й готель «Україна».', 40, -37.5, 13, -37.5], ['Червоний корпус', 'Університет із червоними колонами.', -54, 37.5, -67, 37.5],
   ['Парк Шевченка', 'Алеї, лавки й пам\'ятник.', -30, 37.5, -13, 37.5], ['Телевежа', 'Найвища споруда міста.', -112.5, 112.5, -112, 84], ['Батьківщина-мати', 'Статуя з мечем і щитом над Дніпром.', 95, 112, 83, 112], ['Лаврська дзвіниця', 'Чотири яруси й золота баня.', 95, 58, 83, 58]];
 function mapItems() {
-  const L = PLACES.map(([n, t, x, z, a, b]) => ({ k: 'place', n, t, x, z, go: [a, b] }));
+  const L = live.list.map(o => o.item).concat(PLACES.map(([n, t, x, z, a, b]) => ({ k: 'place', n, t, x, z, go: [a, b] })));
   for (const c of cars) if (!c.ai && c !== ride) L.push(c === mine ? { k: 'car', n: 'Моє авто', t: 'Твоя куплена машина.', x: c.x, z: c.z } : job && c === job.van ? { k: 'car', n: 'Робочий бусик', t: 'Стоїть там, де ти його залишив.', x: c.x, z: c.z } : { k: 'car', n: { taxi: 'Таксі', suv: 'Позашляховик' }[c.type] || 'Машина', t: 'Можна сісти й поїхати.', x: c.x, z: c.z });
   for (const h of HOMES) { const own = save.homes[h.id]; L.push({ k: 'home', n: own ? 'Мій дім' : h.name, t: own ? h.name + '. Заходь будь-коли.' : `Продається за ${h.cost} грн.`, x: outside(h)[0], z: outside(h)[1] }); }
   L.push({ k: 'shop', n: 'Магазин', t: 'Одяг, вінок і швидкі кросівки.', x: 17.2, z: 37.5 }, { k: 'shop', n: 'Автосалон', t: 'Позашляховик і спорткар.', x: -90.5, z: 37.5 });
@@ -1303,6 +1375,11 @@ function mapItems() {
   return L;
 }
 function setWay(w) { way = w; if (w) toast(`Маршрут прокладено: ${w.n}`); hud(); }
+let liveV = 0, liveT = 0;
+function follow1() {           // мітка йде за другом, мапа оновлюється сама
+  if (way && way.id) { const o = live.get(way.id); if (!o) { way = null; toast('Цей гравець вийшов із Києва'); } else { way.x = o.x; way.z = o.z; } }
+  if (gmap.on && performance.now() - liveT > 200) { liveT = performance.now(); gmap.touch(liveV !== live.ver); liveV = live.ver; }
+}
 function openMap() { if (!running || paused || room || picking) return; gmap.open(); }
 function target() {            // куди веде стрілка: [x, z, текст, підпис, поспішай]
   if (way) return [way.x, way.z, way.n, quest && QUEST[quest.id].k ? `залишилось ${Math.ceil(quest.left)} с` : 'твоя мітка', false];
@@ -1375,7 +1452,7 @@ function findAct() {
   }
   const n = NPC.find(n => Math.hypot(n.x - P.x, n.z - P.z) < 3.6); if (n) return { l: 'Поговорити', f: () => talk(n) };
   const s = SPOT.find(s => Math.hypot(s.x - P.x, s.z - P.z) < 3); if (s) return { l: s.home ? (save.homes[s.id] ? 'Зайти додому' : 'Купити квартиру') : s.label, f: () => s.home ? homeDoor(s.home) : s.id === 'post' ? postDesk() : shop(s.id) };
-  let c = null, d = 4.2; for (const k of cars) if (!k.ai) { const r = Math.hypot(k.x - P.x, k.z - P.z); if (r < d) { d = r; c = k; } }
+  let c = null, d = 4.2; for (const k of cars) if (!k.ai && !k.busy) { const r = Math.hypot(k.x - P.x, k.z - P.z); if (r < d) { d = r; c = k; } }
   return c && { l: 'Сісти в авто', f: () => { ride = c; drv.reset(); me.visible = false; P.x = c.x; P.z = c.z; P.h = c.h; P.y = .1; P.vy = 0; lastDrag = -9; beep([220, 330]); } };
 }
 function leave() {
@@ -1408,6 +1485,7 @@ function step(dt) {
     c.x += Math.sin(c.h) * c.v * dt; c.z += Math.cos(c.h) * c.v * dt;
     if (push(c, 1.7, .1)) c.v *= 1 - Math.min(1, dt * 7);
     for (const o of cars) if (o !== c) { const dx = c.x - o.x, dz = c.z - o.z, d = Math.hypot(dx, dz) || .01; if (d < 3.1) { c.x = o.x + dx / d * 3.1; c.z = o.z + dz / d * 3.1; c.v *= 1 - Math.min(1, dt * 7); if (!o.ai) { o.x -= dx / d * .06; o.z -= dz / d * .06; push(o, 1.7, .1); } } }
+    for (const o of live.list) if (o.ride && o.pid < 0 && !o.room) { const dx = c.x - o.x, dz = c.z - o.z, d = Math.hypot(dx, dz) || .01; if (d < 3.1) { c.x = o.x + dx / d * 3.1; c.z = o.z + dz / d * 3.1; c.v *= 1 - Math.min(1, dt * 5); } }
     P.x = c.x; P.z = c.z; P.h = c.h; P.v = c.v;
     if (now - lastDrag > 1.2 && Math.abs(c.v) > 1) { const a = c.h + PI; yaw += Math.atan2(Math.sin(a - yaw), Math.cos(a - yaw)) * Math.min(1, dt * 3.2); pitch += (.3 - pitch) * dt * 2; }
   } else {
@@ -1422,7 +1500,7 @@ function step(dt) {
     if (c.ai) {
       const fx = Math.sin(c.h), fz = Math.cos(c.h); let stopIt = false;
       const see = (x, z, w) => { const dx = x - c.x, dz = z - c.z, f = dx * fx + dz * fz, s = Math.abs(dx * fz - dz * fx); return f > 0 && f < 9 && s < w; };
-      if (see(P.x, P.z, 2.4)) stopIt = true; else if (c.wait < 5) for (const o of cars) if (o !== c && o !== ride && see(o.x, o.z, 1.9)) { stopIt = true; break; }
+      if (see(P.x, P.z, 2.4) || live.list.some(o => !o.room && see(o.x, o.z, 2.4))) stopIt = true; else if (c.wait < 5) for (const o of cars) if (o !== c && o !== ride && see(o.x, o.z, 1.9)) { stopIt = true; break; }
       if (!stopIt) for (const p of peds) if (see(p.x, p.z, 1.6)) { stopIt = true; break; }
       c.wait = stopIt ? c.wait + dt : Math.max(0, c.wait - dt * 2); c.v += ((stopIt ? 0 : 9) - c.v) * Math.min(1, dt * 4); follow(c, c.v * dt);
     }
@@ -1438,7 +1516,7 @@ function step(dt) {
   }
   bang.forEach((b, i) => { b.visible = !quest && !job; b.position.y = 3.3 + Math.sin(now * 4) * .15; b.rotation.y = now * 2; NPC[i].g.limbs[3].rotation.x = Math.hypot(NPC[i].x - P.x, NPC[i].z - P.z) < 12 ? -2.6 + Math.sin(now * 8) * .3 : 0; });
   questTick(dt); jobTick(dt);
-  if (way && !room && Math.hypot(P.x - way.x, P.z - way.z) < (ride ? 11 : 4)) { toast(`Ти на місці: ${way.n}`); beep([784, 1046]); way = null; }
+  if (way && !room && Math.hypot(P.x - way.x, P.z - way.z) < (ride ? 11 : 4)) { toast(way.id ? `Зустріч! Поруч ${way.n}` : `Ти на місці: ${way.n}`); beep([784, 1046]); way = null; }
   if (cat.visible && quest && quest.i > 0) { const dx = P.x - cat.position.x, dz = P.z - cat.position.z, d = Math.hypot(dx, dz); if (d > 1.8) { const s = Math.min(d - 1.8, (ride ? 40 : 14) * dt); cat.position.x += dx / d * s; cat.position.z += dz / d * s; cat.rotation.y = Math.atan2(dx, dz); cat.position.y = .1 + Math.abs(Math.sin(now * 10)) * .12; } }
 }
 function view(dt) {
@@ -1476,7 +1554,7 @@ function miniMap() {
   const t = target(); if (t) { k.beginPath(); gmap.route(P.x, P.z, t[0], t[1]).forEach(([x, y], i) => i ? k.lineTo(mp(x), mp(y)) : k.moveTo(mp(x), mp(y))); k.strokeStyle = '#1f74f0'; k.lineWidth = 7; k.lineJoin = k.lineCap = 'round'; k.stroke(); }
   const dot = (x, y, col, r = 9) => { const m = W / 2 - 16; let a = clamp((mp(x) - mp(P.x)) * z, -m, m), b = clamp((mp(y) - mp(P.z)) * z, -m, m); k.setTransform(1, 0, 0, 1, W / 2 + a, W / 2 + b); k.beginPath(); k.arc(0, 0, r, 0, 7); k.fillStyle = col; k.fill(); k.lineWidth = 3; k.strokeStyle = '#0b2350'; k.stroke(); };
   if (!t || way) NPC.forEach(n => dot(n.x, n.z, '#ffd21f'));
-  SPOT.forEach(s => dot(s.x, s.z, s.home ? '#23a05a' : s.id === 'post' ? '#ff7a35' : '#0a5fd6', s.id === 'post' ? 10 : 7)); if (job && ride !== job.van) dot(job.van.x, job.van.z, '#0b9a97', 8); if (t) dot(t[0], t[1], '#ff3b30', 11); if (mine && !ride) dot(mine.x, mine.z, '#fff', 6);
+  SPOT.forEach(s => dot(s.x, s.z, s.home ? '#23a05a' : s.id === 'post' ? '#ff7a35' : '#0a5fd6', s.id === 'post' ? 10 : 7)); if (job && ride !== job.van) dot(job.van.x, job.van.z, '#0b9a97', 8); if (t) dot(t[0], t[1], '#ff3b30', 11); live.list.forEach(o => dot(o.x, o.z, '#e0479e', 9)); if (mine && !ride) dot(mine.x, mine.z, '#fff', 6);
   k.setTransform(1, 0, 0, 1, W / 2, W / 2); k.rotate(PI - P.h); k.beginPath(); k.moveTo(0, -15); k.lineTo(10, 11); k.lineTo(0, 5); k.lineTo(-10, 11); k.closePath(); k.fillStyle = '#e2322d'; k.fill(); k.lineWidth = 3; k.strokeStyle = '#fff'; k.stroke();
   k.setTransform(1, 0, 0, 1, W - 62, W - 62); k.fillStyle = '#fff'; k.beginPath(); k.arc(26, 26, 27, 0, 7); k.fill(); k.strokeStyle = '#0b2350'; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); k.moveTo(29, 14); k.lineTo(38, 14); k.lineTo(38, 23); k.moveTo(37, 15); k.lineTo(29, 23); k.moveTo(23, 38); k.lineTo(14, 38); k.lineTo(14, 29); k.moveTo(15, 37); k.lineTo(23, 29); k.stroke();
 }
@@ -1495,7 +1573,7 @@ function stageView(t) {
 }
 function choose(g) { save.g = g; for (const k of ['m', 'f']) $('pk' + k).setAttribute('aria-pressed', k === g); }
 function pickStart() { picking = paused = true; if (!save.g) save.g = 'm'; stageBuild(); choose(save.g); document.body.classList.add('picking'); $('pick').hidden = false; }
-function pickDone() { picking = paused = false; $('pick').hidden = true; document.body.classList.remove('picking'); scene.remove(stage.g); stage = null; dress(); me.visible = !ride; me.position.set(P.x, P.y, P.z); store(); $('map').hidden = !!room; hello(); }
+function pickDone() { picking = paused = false; $('pick').hidden = true; document.body.classList.remove('picking'); scene.remove(stage.g); stage = null; dress(); me.visible = !ride; me.position.set(P.x, P.y, P.z); store(); $('map').hidden = !!room; hello(); live.start(); }
 $('pkm').onclick = () => choose('m'); $('pkf').onclick = () => choose('f'); $('pkGo').onclick = pickDone;
 const HELP = ['Ліва половина екрана — рух, права — камера. Кнопка внизу праворуч — дія. У машині є кермо, педалі та кнопки «Вперед» і «Назад». Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.', 'WASD або стрілки — рух, Shift — біг, пробіл — стрибок, E — дія, M — мапа, мишка — камера. У машині: W — газ, S — гальмо, A і D — кермо, R — вперед або назад, пробіл — ручник. Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.'];
 function hello() { if (!save.seen) { save.seen = true; store(); dialog('Вітаємо в Києві!', document.body.classList.contains('touch') ? HELP[0] : HELP[1], [['Грати!']]); } }
@@ -1504,7 +1582,7 @@ function loop(t) {
   if (!running) return; requestAnimationFrame(loop);
   let dt = Math.min(.1, (t - last) / 1000 || 0); last = t;
   if (!paused) { const n = Math.ceil(dt / .034) || 1; for (let i = 0; i < n; i++) step(dt / n); }
-  if (picking) return stageView(t / 1000); if (gmap.on) return;
+  if (picking) return stageView(t / 1000); live.tick(dt); follow1(); if (gmap.on) return;
   if (ride && !paused) drv.paint(); view(dt); if (t - hudT > 90) { hudT = t; hud(); }
   if (t - memT > 10000 && !picking) { memT = t; const k = Math.round(P.x) + ',' + Math.round(P.z) + (quest ? quest.id + quest.i : ''); if (k !== memP) { memP = k; remember(); } }
 }
@@ -1519,10 +1597,10 @@ function start() {
     $('game').hidden = false; $('load').hidden = true; $('money').textContent = save.money; mute(); pickStart(); running = true; last = performance.now(); requestAnimationFrame(loop);
   }, 60);
 }
-function stop() { if (running && !picking) remember(); running = false; if (drv) drv.free(); picking = false; $('pick').hidden = true; document.body.classList.remove('picking'); if (gmap) gmap.close(); closeD(); document.body.classList.remove('play'); $('game').hidden = true; }
+function stop() { if (running && !picking) remember(); running = false; if (live) live.stop(); if (drv) drv.free(); picking = false; $('pick').hidden = true; document.body.classList.remove('picking'); if (gmap) gmap.close(); closeD(); document.body.classList.remove('play'); $('game').hidden = true; }
 $('kyiv').onclick = start;
 addEventListener('pagehide', () => { if (running && !picking) remember(); });
-window.TUSOVKA = { cars, HOMES, enter, exitHome, homeSeed, stageView, get K() { return K; }, get job() { return job; }, get post() { return post; }, get client() { return client; }, solids, target, openMap, setWay, get gmap() { return gmap; }, get way() { return way; }, get drv() { return drv; }, get cam() { return cam; }, get ren() { return ren; }, get sky() { return sky; }, get sun() { return sun; }, get room() { return room; }, get save() { return save; }, talk, shop, NPC, QUEST, P, step, view, hud, startQuest, get quest() { return quest; }, get ride() { return ride; }, get info() { return ren.info.render; }, look(y, p) { yaw = y; pitch = p; lastDrag = 1e9; camD = 99; }, freeze() { running = false; } };
+window.TUSOVKA = { cars, HOMES, enter, exitHome, homeSeed, stageView, get K() { return K; }, get job() { return job; }, get post() { return post; }, get client() { return client; }, solids, target, openMap, setWay, get gmap() { return gmap; }, get way() { return way; }, get drv() { return drv; }, get live() { return live; }, get cam() { return cam; }, get ren() { return ren; }, get sky() { return sky; }, get sun() { return sun; }, get room() { return room; }, get save() { return save; }, talk, shop, NPC, QUEST, P, step, view, hud, startQuest, get quest() { return quest; }, get ride() { return ride; }, get info() { return ren.info.render; }, look(y, p) { yaw = y; pitch = p; lastDrag = 1e9; camD = 99; }, freeze() { running = false; } };
 })();
 
 </script>
