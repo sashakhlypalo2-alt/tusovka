@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тусовка UA</title>
-<meta name="claude:search" content="Гра «Тусовка UA»: кольорове меню та 3D-Київ від третьої особи. Гравець гуляє містом, їздить машинами, виконує квести, збирає монети й купує одяг, авто та квартири з унікальним ремонтом, грає за хлопця чи дівчину, працює кур’єром і розвозить посилки бусиком. Є мапа міста на весь екран із позначками й маршрутом. Є загальний чат і приватні чати за кодом, унікальні імена гравців та збереження прогресу. Працює на телефоні й комп’ютері. Open-world 3D city driving game.">
+<meta name="claude:search" content="Гра «Тусовка UA»: кольорове меню та 3D-Київ від третьої особи. Гравець гуляє містом, їздить машинами, виконує квести, збирає монети й купує одяг, авто та квартири з унікальним ремонтом, грає за хлопця чи дівчину, працює кур’єром і розвозить посилки бусиком. Є мапа міста на весь екран із позначками й маршрутом. Є помічник Василь, який відповідає на запитання про гру, загальний чат і приватні чати за кодом, унікальні імена гравців та збереження прогресу. Працює на телефоні й комп’ютері. Open-world 3D city driving game.">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0b2350;--blue:#0a5fd6;--gold:#ffd21f}
@@ -15,7 +15,7 @@ body{margin:0;background:#2f8df0;color:var(--ink);font:600 16px/1.3 Rubik,system
 .sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 main{min-height:100%;max-width:1080px;margin:auto;padding:24px 20px 32px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,40px)}
 h1{margin:0;text-align:center;font-weight:900;font-size:clamp(42px,9vw,92px);line-height:1;color:#fff;text-shadow:0 3px 0 #0a3f96,0 6px 0 #0a3f96,0 12px 18px #06245a66}
-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}.card{grid-column:span 2}
 .card{position:relative;overflow:hidden;aspect-ratio:4/3;padding:16px 18px;border:4px solid #fff;border-radius:26px;font:inherit;text-align:left;color:#fff;cursor:pointer;box-shadow:0 8px 0 var(--edge),0 16px 22px #06245a55;transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;align-items:flex-start;-webkit-tap-highlight-color:transparent}
 .card:hover{transform:translateY(-3px)}
 .card:active{transform:translateY(7px);box-shadow:0 1px 0 var(--edge),0 5px 10px #06245a55}
@@ -29,13 +29,14 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 #chat small{margin-top:auto;display:flex;align-items:center;gap:9px;background:#fff;padding:6px 13px;border-radius:20px}
 #chat .art{height:48%;bottom:24%}
 #army{background:linear-gradient(#8fb84a,#5d8a2c);--edge:#385918}
-#soon{background:linear-gradient(#7a5bd0,#4c359c);--edge:#2e1f68;grid-column:2}
+#soon{background:linear-gradient(#7a5bd0,#4c359c);--edge:#2e1f68;grid-column:4/6}
+#vasyl{background:linear-gradient(#22c0b5,#0b857f);--edge:#06544f;grid-column:2/4}#vasyl small{margin-top:5px;font-size:15px}
 @media(max-width:640px){
- main{padding:20px 18px 30px;gap:22px}
- nav{grid-template-columns:minmax(0,1fr);gap:20px}
- .card{aspect-ratio:auto;height:clamp(118px,17.5vh,150px)}
+ main{padding:18px 18px 28px;gap:16px}
+ nav{grid-template-columns:minmax(0,1fr);gap:18px}
+ .card{aspect-ratio:auto;height:clamp(108px,15vh,140px)}
  .card b{font-size:26px}
- #soon{grid-column:1}
+ .card,#soon,#vasyl{grid-column:1}
  .art,#chat .art{left:auto;right:0;bottom:0;width:52%;height:100%}
  #kyiv .art{height:88%;width:50%}
 }
@@ -97,6 +98,10 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
  </svg>
  <b>Армія</b>
 </button>
+<button class="card" id="vasyl" type="button">
+ <svg class="art" viewBox="0 0 280 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(66 14)"><path d="M30 142c0-30 18-36 45-36s45 6 45 36z" fill="#0a5fd6"/><path d="M62 108h26l-13 22z" fill="#ffd21f"/><g class="vface"><path d="M75 24q14-24 34-13q11 7 3 17" fill="none" stroke="#ffd21f" stroke-width="8" stroke-linecap="round"/><rect x="26" y="30" width="98" height="84" rx="30" fill="#eef4fb"/><rect x="14" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="118" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="38" y="42" width="74" height="42" rx="18" fill="#12305e"/><circle cx="59" cy="62" r="8" fill="#5fe0ff"/><circle cx="91" cy="62" r="8" fill="#5fe0ff"/><circle cx="61.500" cy="59.500" r="2.500" fill="#fff"/><circle cx="93.500" cy="59.500" r="2.500" fill="#fff"/><path d="M75 88c-9-9-24-7-31 4c-4 6-10 6-13 3c4 13 19 16 30 10c6-3 10-6 14-11c4 5 8 8 14 11c11 6 26 3 30-10c-3 3-9 3-13-3c-7-11-22-13-31-4z" fill="#ffc01e"/></g></g><path d="M196 24h44a13 13 0 0 1 13 13v16a13 13 0 0 1-13 13h-28l-16 13V66a13 13 0 0 1-13-13V37a13 13 0 0 1 13-13z" fill="#fff"/><text x="218" y="55" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="30" fill="#0b2350">?</text></svg>
+ <b>Василь</b><small>Знає все про гру</small>
+</button>
 <button class="card" id="soon" type="button">
  <svg class="art" viewBox="0 0 280 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <g fill="#fff" opacity=".6"><path d="M50 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM228 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM66 98l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
@@ -145,6 +150,15 @@ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 @media(max-width:560px){#chB.pick{flex-direction:column;align-items:stretch}#chatW .way{flex:none;height:min(210px,32vh)}}
 </style>
 <div id="chatW" hidden><header><button id="chBack" type="button">Назад</button><h2 id="chT">Чат</h2></header><div id="chOpts"></div><div id="chS" role="status"></div><div id="chB"></div></div>
+<style>
+#vasW{position:fixed;inset:0;z-index:7;background:linear-gradient(#22c0b5,#0b857f);display:flex;flex-direction:column;color:var(--ink)}#vasW[hidden]{display:none}
+#vasW header{background:#07696e;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}#vasW h2{margin:0;font-weight:900;font-size:23px;line-height:1.1}#vasW header p{margin:2px 0 0;font-size:14px}#vasW header svg{flex:none;margin-left:auto}
+#vasW button{font:800 15px/1.25 Rubik,system-ui,sans-serif;border:0;border-radius:16px;min-height:44px;padding:9px 15px;cursor:pointer;background:#fff;color:var(--ink)}#vasW button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.vb{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:11px}#vLog{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;position:relative}#vLog>:first-child{margin-top:auto}
+.vm{align-self:flex-start;max-width:88%;background:#fff;border-radius:5px 20px 20px;padding:11px 15px;white-space:pre-line;line-height:1.42;overflow-wrap:anywhere}.vm.my{align-self:flex-end;background:#0b2350;color:#fff;border-radius:20px 5px 20px 20px}.vm.dots{color:#4c5b78}#vasW .vgo{display:block;margin-top:10px;background:var(--gold);text-align:left}
+#vMore{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#vasW #vMore button{flex:none;font-size:14px;background:#ffffffe6}#vF{display:flex;gap:9px}#vF input{flex:1;min-width:0;font:600 17px Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid #fff;border-radius:16px;padding:11px 14px;min-height:50px}#vF input:focus{outline:0;border-color:var(--gold)}#vasW #vF button{background:#0b2350;color:#fff}
+</style>
+<div id="vasW" hidden role="dialog" aria-label="Василь, помічник гри"><header><button id="vBack" type="button">Назад</button><div><h2>Василь</h2><p>Помічник гри</p></div><svg width="52" height="46" viewBox="12 0 126 122" aria-hidden="true"><g class="vface"><path d="M75 24q14-24 34-13q11 7 3 17" fill="none" stroke="#ffd21f" stroke-width="8" stroke-linecap="round"/><rect x="26" y="30" width="98" height="84" rx="30" fill="#eef4fb"/><rect x="14" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="118" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="38" y="42" width="74" height="42" rx="18" fill="#12305e"/><circle cx="59" cy="62" r="8" fill="#5fe0ff"/><circle cx="91" cy="62" r="8" fill="#5fe0ff"/><circle cx="61.500" cy="59.500" r="2.500" fill="#fff"/><circle cx="93.500" cy="59.500" r="2.500" fill="#fff"/><path d="M75 88c-9-9-24-7-31 4c-4 6-10 6-13 3c4 13 19 16 30 10c6-3 10-6 14-11c4 5 8 8 14 11c11 6 26 3 30-10c-3 3-9 3-13-3c-7-11-22-13-31-4z" fill="#ffc01e"/></g></svg></header><div class="vb"><div id="vLog" role="log"></div><div id="vMore"></div><form id="vF"><input id="vI" maxlength="200" autocomplete="off" placeholder="Спитай про гру" aria-label="Запитання Василю"><button type="submit">Спитати</button></form></div></div>
 <div id="name" hidden><form id="nmF"><h2>Як тебе звати в грі?</h2><p>Ім'я має бути унікальним: двох однакових гравців не буває.</p><input id="nmI" maxlength="16" autocomplete="off" placeholder="Твоє ім'я" aria-label="Твоє ім'я"><p id="nmS" role="status"></p><button id="nmB" type="submit">Готово</button><button id="nmX" type="button" hidden>Скасувати</button></form></div>
 <style>
 #game,#load{position:fixed;inset:0;z-index:5}
@@ -156,18 +170,17 @@ body.play{overflow:hidden;overscroll-behavior:none}body.play main{visibility:hid
 #game button{font:800 16px/1.2 Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:16px;min-height:44px;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 #0b235055;touch-action:manipulation}
 #game button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b235055}
 #game button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.tl{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-.tl div{display:flex;gap:8px}
+.tl{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;max-width:min(330px,calc(100% - 34px - clamp(116px,32vw,170px)))}
+.tl>div{display:flex;gap:8px}.tl .r2{flex-wrap:wrap;align-items:center}#game #askV{background:#0b9a97;color:#fff;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 7px;min-height:42px}
 .cash{background:var(--gold);border-radius:16px;padding:8px 14px;font-weight:900;font-size:20px}
-#map{position:absolute;top:12px;right:12px;width:clamp(104px,28vw,160px);aspect-ratio:1;border:4px solid #fff;border-radius:22px;cursor:pointer;touch-action:manipulation}#map:focus-visible{outline:3px solid var(--ink)}
-#quest{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#0b2350e0;color:#fff;border-radius:18px;padding:10px 16px;max-width:380px}
-#quest b{display:block;font-weight:800;line-height:1.2}#quest span{font-size:14px;color:#ffe27a}#quest.hot{background:#b3201ce8}
+#map{position:absolute;top:12px;right:12px;width:clamp(116px,32vw,170px);aspect-ratio:1;border:4px solid #fff;border-radius:50%;cursor:pointer;touch-action:manipulation}#map:focus-visible{outline:3px solid var(--ink)}
+#quest{align-items:center;background:#0b2350d0;color:#fff;border-radius:15px;padding:7px 12px 7px 9px;pointer-events:none}
+#quest b{display:block;font-size:14px;font-weight:800;line-height:1.2}#quest span{display:block;font-size:13px;color:#ffe27a}#quest.hot{background:#b3201ce8}
 #arr{flex:none}
-#toast{position:absolute;left:50%;top:30%;transform:translate(-50%,-10px);width:max-content;max-width:min(440px,86vw);background:#fff;border-radius:18px;padding:12px 18px;font-weight:800;text-align:center;opacity:0;transition:.25s;pointer-events:none}
+#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-10px);width:max-content;max-width:min(400px,86vw);background:#fff;border-radius:16px;padding:9px 15px;font-size:15px;line-height:1.3;font-weight:800;text-align:center;opacity:0;transition:.25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .br{position:absolute;right:16px;bottom:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
 #game #act{background:var(--gold);font-size:19px;padding:15px 20px;border-radius:20px}#act kbd{font:inherit;background:var(--ink);color:#fff;border-radius:7px;padding:1px 8px;margin-right:8px}
-#spd{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#0b2350d0;color:#fff;border-radius:14px;padding:8px 16px;font-weight:900;font-size:20px;white-space:nowrap}
 #joy{position:absolute;left:26px;bottom:34px;width:120px;height:120px;border-radius:50%;background:#ffffff4d;border:3px solid #ffffffb0;pointer-events:none;opacity:.65;display:none}
 #nub{position:absolute;inset:32px;border-radius:50%;background:#fff}
 #jump{display:none}.touch #jump,.touch #joy{display:block}.touch #act kbd{display:none}
@@ -180,27 +193,26 @@ body.play{overflow:hidden;overscroll-behavior:none}body.play main{visibility:hid
 .pkb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(400px,calc(100% - 24px));background:#fff;border:4px solid var(--gold);border-radius:26px;padding:16px;display:grid;gap:11px;text-align:center}.pkb h2{margin:0;font-weight:900;font-size:24px;line-height:1.1}.pkb p{margin:0;font-size:14px}.pkb div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #game .pkb div button{background:#e4ecf8;min-height:52px;font-size:18px}#game .pkb [aria-pressed=true]{background:var(--gold);outline:3px solid var(--ink)}#game #pkGo{background:#0a5fd6;color:#fff;font-size:19px;min-height:52px}
 @media(max-height:480px){.pkb{left:auto;right:12px;transform:none;width:260px;bottom:12px}}
-.driving #joy,.driving #jump{display:none!important}.driving .br{right:auto;left:14px;bottom:172px;align-items:flex-start;max-width:154px}.driving .br button{text-align:left}#game.x,.driving #game #act{font-size:17px;padding:12px 15px}
-#drive>*{position:absolute}#wheel{left:14px;bottom:18px;width:140px;height:140px;border-radius:50%;background:#ffffff59;touch-action:none;cursor:grab}#wheel svg{width:100%;height:100%;display:block}
-#game #pGas,#game #pBr{bottom:18px;padding:0 0 9px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;color:#fff;background:linear-gradient(#5b6877,#2a3441);border:3px solid #fff;border-radius:16px;box-shadow:0 8px 0 #141b24;touch-action:none;transform-origin:bottom}#game #pGas{right:14px;width:66px;height:124px}#game #pBr{right:90px;width:80px;height:92px}#pGas i,#pBr i{flex:1;width:70%;margin:12px 0 7px;background:repeating-linear-gradient(#10161e 0 5px,#0000 5px 12px);border-radius:4px}
+.driving #joy,.driving #jump{display:none!important}.driving .br{right:14px;bottom:172px;max-width:154px}.driving .br button{text-align:right}.driving #game #act{font-size:17px;padding:12px 15px}
+#drive>*{position:absolute}#wheel{right:14px;bottom:18px;width:140px;height:140px;border-radius:50%;background:#ffffff59;touch-action:none;cursor:grab}#wheel svg{width:100%;height:100%;display:block}
+#game #pGas,#game #pBr{bottom:18px;padding:0 0 9px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;color:#fff;background:linear-gradient(#5b6877,#2a3441);border:3px solid #fff;border-radius:16px;box-shadow:0 8px 0 #141b24;touch-action:none;transform-origin:bottom}#game #pGas{left:106px;width:66px;height:124px}#game #pBr{left:14px;width:80px;height:92px}#pGas i,#pBr i{flex:1;width:70%;margin:12px 0 7px;background:repeating-linear-gradient(#10161e 0 5px,#0000 5px 12px);border-radius:4px}
 #game #pGas.on,#game #pBr.on{transform:translateY(6px) scaleY(.93);box-shadow:0 2px 0 #141b24}#game #pGas.on{background:linear-gradient(#35c06a,#1d7d42)}#game #pBr.on{background:linear-gradient(#ff5a4d,#a8231b)}
-#dash{right:184px;bottom:18px;width:204px;background:#0b2350e8;color:#fff;border-radius:20px;padding:9px 11px 11px}.sp{display:flex;align-items:baseline;gap:6px;line-height:1}#dv{font-size:29px;font-weight:900;min-width:38px;text-align:right}.sp small{font-size:13px}
+#dash{left:192px;bottom:18px;width:204px;background:#0b2350e8;color:#fff;border-radius:20px;padding:9px 11px 11px}.sp{display:flex;align-items:baseline;gap:6px;line-height:1}#dv{font-size:29px;font-weight:900;min-width:38px;text-align:right}.sp small{font-size:13px}
 #rpm{height:9px;border-radius:5px;background:#ffffff33;margin:7px 0 8px;overflow:hidden}#rpm i{display:block;height:100%;width:10%;border-radius:5px;background:#35c06a}#gate{display:grid;grid-template-columns:1fr 1fr;gap:7px}#game #gate button{padding:0;min-height:50px;font-size:16px;font-weight:900;border-radius:12px;background:#e4ecf8;touch-action:none}#game #gate [aria-pressed=true]{background:var(--gold)}
-@media(max-width:760px) and (min-height:481px){#dash{right:12px;bottom:160px}}@media(max-height:480px){#wheel{width:120px;height:120px}.driving .br{bottom:146px}}
+@media(max-width:760px) and (min-height:481px){#dash{left:12px;bottom:160px}}@media(max-height:480px){#wheel{width:120px;height:120px}.driving .br{bottom:146px}}
 #mapW{position:absolute;inset:0;background:#b9dc97;z-index:3}#mapW>*{position:absolute}#mapW [hidden]{display:none!important}#bigMap{inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#bigMap:active{cursor:grabbing}
 .mt{top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}.mt h2{margin:0;background:#0b2350;color:#fff;font-weight:900;font-size:20px;line-height:1.1;border-radius:16px;padding:11px 16px}.mt button{pointer-events:auto}
 #mpF{top:66px;left:0;right:0;display:flex;gap:8px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none;pointer-events:none}#game #mpF button{pointer-events:auto;flex:none;display:flex;align-items:center;gap:7px;font-size:14px;padding:6px 13px;border-radius:22px}#mpF i{width:14px;height:14px;border-radius:50%}#game #mpF [aria-pressed=false]{opacity:.62;text-decoration:line-through}
 .mz{right:12px;bottom:24px;display:grid;gap:9px}#game .mz button{width:50px;height:50px;padding:0;font-size:23px;font-weight:900}#game #mpMe{background:#1f74f0;color:#fff;font-size:19px}
 #mpCard{left:12px;bottom:24px;width:min(370px,calc(100% - 86px));background:#fff;border:4px solid var(--gold);border-radius:22px;padding:14px 16px;display:grid;gap:6px;justify-items:start}#mpK{font-size:13px;font-weight:800;border-radius:12px;padding:3px 10px}#mpN{font-size:21px;font-weight:900;line-height:1.15}#mpCard p{margin:0;line-height:1.35}#mpCard small{font-size:14px;font-weight:800;color:#0a4cb0}#mpCard div{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}#game #mpGo{background:#0a5fd6;color:#fff}#game #mpC{background:#e4ecf8}
 #dB{display:grid;gap:10px}#game #dB button{background:#0a5fd6;color:#fff}#game #dB .alt{background:#e4ecf8;color:var(--ink)}#game #dB :disabled{background:#d5d9e0;color:#59616e;cursor:default;box-shadow:none}
-@media(max-width:760px){#quest{top:auto;left:12px;right:12px;top:calc(24px + clamp(104px,28vw,160px));transform:none;max-width:none;padding:8px 14px}#toast{top:36%}.touch #spd{bottom:178px}}
-@media(max-height:480px){#quest{top:12px;left:50%;right:auto;transform:translateX(-50%);max-width:44vw}.br{bottom:12px;gap:8px}.touch #spd{bottom:14px}}
+@media(max-width:900px){#toast{top:182px}}
+@media(max-height:480px){#toast{top:12px;max-width:38vw}.br{bottom:12px;gap:8px}.tl{max-width:34vw}}
 </style>
 <div id="load" hidden role="status"></div>
 <div id="game" hidden>
  <canvas id="cv" aria-label="3D-гра: Київ"></canvas>
- <div class="tl"><div><button id="exit" type="button">Меню</button><button id="snd" type="button">Звук: так</button></div><span class="cash"><span id="money">50</span> грн</span></div>
- <div id="quest"><svg id="arr" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd21f" d="M17 2l12 28-12-7-12 7z"/></svg><div><b id="qT"></b><span id="qD"></span></div></div>
+ <div class="tl"><div><button id="exit" type="button">Меню</button><button id="snd" type="button">Звук: так</button></div><div class="r2"><span class="cash"><span id="money">50</span> грн</span><button id="askV" type="button" aria-label="Спитати Василя"><svg width="30" height="26" viewBox="12 0 126 122" aria-hidden="true"><g class="vface"><path d="M75 24q14-24 34-13q11 7 3 17" fill="none" stroke="#ffd21f" stroke-width="8" stroke-linecap="round"/><rect x="26" y="30" width="98" height="84" rx="30" fill="#eef4fb"/><rect x="14" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="118" y="58" width="18" height="32" rx="8" fill="#ff7a35"/><rect x="38" y="42" width="74" height="42" rx="18" fill="#12305e"/><circle cx="59" cy="62" r="8" fill="#5fe0ff"/><circle cx="91" cy="62" r="8" fill="#5fe0ff"/><circle cx="61.500" cy="59.500" r="2.500" fill="#fff"/><circle cx="93.500" cy="59.500" r="2.500" fill="#fff"/><path d="M75 88c-9-9-24-7-31 4c-4 6-10 6-13 3c4 13 19 16 30 10c6-3 10-6 14-11c4 5 8 8 14 11c11 6 26 3 30-10c-3 3-9 3-13-3c-7-11-22-13-31-4z" fill="#ffc01e"/></g></svg>Василь</button></div><div id="quest" hidden><svg id="arr" width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd21f" d="M17 2l12 28-12-7-12 7z"/></svg><div><b id="qT"></b><span id="qD"></span></div></div></div>
  <canvas id="map" width="320" height="320" role="button" tabindex="0" aria-label="Відкрити мапу на весь екран"></canvas>
  <div id="joy"><div id="nub"></div></div>
  <div id="drive" hidden><div id="wheel" aria-label="Кермо: тягни ліворуч або праворуч"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" fill="none" stroke="#1b2430" stroke-width="17"/><circle cx="70" cy="70" r="58" fill="none" stroke="#3a4757" stroke-width="5"/><path d="M14 64h112v16q-34 2-40 14l-6 34H60l-6-34q-6-12-40-14z" fill="#242f3c"/><circle cx="70" cy="76" r="17" fill="#ffd21f"/><circle cx="70" cy="76" r="10" fill="#0a5fd6"/><path d="M64 4h12v17H64z" fill="#ffd21f"/></svg></div>
@@ -1266,7 +1278,7 @@ function init() {
     car: (t, col) => t === 'van' ? post.van() : carMesh(CARS[t] ? t : 'city', col), person: (s, o) => person(o.job ? { g: s, simple: 1, hat: 'post', shirt: '#0b9a97' } : { g: s, simple: 1, hat: o.hat, vysh: o.shirt === 'vysh', shirt: { vysh: '#fff', hoodie: '#ffd21f' }[o.shirt], shoe: o.shoes ? '#ff3b6b' : 0 }),
     state: () => { const at = room ? outside(roomOf) : [P.x, P.z]; return { n: SOC.name, x: at[0], z: at[1], h: Math.atan2(Math.sin(P.h), Math.cos(P.h)), v: ride ? ride.v : 0, m: ride ? 1 : 0, c: ride ? ride.type : '', k: ride ? String(ride.col) : '', i: ride && ride.pid >= 0 ? ride.pid : -1, g: save.g === 'f' ? 'f' : 'm', o: [save.hat, save.shirt, save.shoes, job ? 'post' : ''].join('|'), r: room ? 1 : 0 }; } });
   $('drive').hidden = !ride;
-  gmap = window.makeMap({ RX, RZ, half, solids, items: mapItems, target, me: () => P, way: () => way, setWay, pause: v => { paused = v; drv.free(); for (const k in keys) keys[k] = false; stick.x = stick.y = 0; stick.id = null; $('joy').style.cssText = ''; $('nub').style.transform = ''; } });
+  gmap = window.makeMap({ RX, RZ, half, solids, items: mapItems, target, me: () => P, way: () => way, setWay, pause: freezeAll });
   $('map').onclick = openMap; $('map').onkeydown = e => { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); openMap(); } };
   drawMap(); resize(); addEventListener('resize', resize); controls(); ready = true;
 }
@@ -1380,6 +1392,7 @@ function follow1() {           // мітка йде за другом, мапа 
   if (way && way.id) { const o = live.get(way.id); if (!o) { way = null; toast('Цей гравець вийшов із Києва'); } else { way.x = o.x; way.z = o.z; } }
   if (gmap.on && performance.now() - liveT > 200) { liveT = performance.now(); gmap.touch(liveV !== live.ver); liveV = live.ver; }
 }
+function freezeAll(v) { paused = v; if (drv) drv.free(); for (const k in keys) keys[k] = false; stick.x = stick.y = 0; stick.id = null; $('joy').style.cssText = ''; $('nub').style.transform = ''; }
 function openMap() { if (!running || paused || room || picking) return; gmap.open(); }
 function target() {            // куди веде стрілка: [x, z, текст, підпис, поспішай]
   if (way) return [way.x, way.z, way.n, quest && QUEST[quest.id].k ? `залишилось ${Math.ceil(quest.left)} с` : 'твоя мітка', false];
@@ -1422,7 +1435,7 @@ function callCar(quiet) {
 // ---------- керування ----------
 function controls() {
   const el = $('cv'); let drag = null, lx, ly;
-  addEventListener('keydown', e => { if (!running) return; if (gmap && gmap.on) { if (/^(Arrow|Key[MW]|Esc|Equal|Minus|Numpad)/.test(e.code)) { e.preventDefault(); gmap.key(e.code); } return; } if (e.code === 'KeyM' && !e.repeat) return openMap(); if (e.code === 'Escape' && paused && !picking) return closeD(); if (paused) return; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (!keys[e.code]) { if (e.code === 'KeyE' || e.code === 'Enter') doAct(); if (e.code === 'KeyC' && save.car) callCar(); if (ride && !e.repeat) drv.key(e.code); } keys[e.code] = true; });
+  addEventListener('keydown', e => { if (!running || (window.VAS && VAS.on)) return; if (gmap && gmap.on) { if (/^(Arrow|Key[MW]|Esc|Equal|Minus|Numpad)/.test(e.code)) { e.preventDefault(); gmap.key(e.code); } return; } if (e.code === 'KeyM' && !e.repeat) return openMap(); if (e.code === 'Escape' && paused && !picking) return closeD(); if (paused) return; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (!keys[e.code]) { if (e.code === 'KeyE' || e.code === 'Enter') doAct(); if (e.code === 'KeyC' && save.car) callCar(); if (ride && !e.repeat) drv.key(e.code); } keys[e.code] = true; });
   addEventListener('keyup', e => keys[e.code] = false); addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (drv) drv.free(); });
   el.addEventListener('pointerdown', e => {
     el.setPointerCapture(e.pointerId);
@@ -1524,7 +1537,7 @@ function view(dt) {
   let d = want; if (!room) for (let k = .8; k < want; k += .35) { const x = P.x + dx * k, y = ty + dy * k, z = P.z + dz * k; if (solids.some(b => y < b.h && x > b.a - .3 && x < b.b + .3 && z > b.c - .3 && z < b.d + .3)) { d = Math.max(1.2, k - .4); break; } }
   camD = d < camD ? d : camD + (d - camD) * Math.min(1, dt * 4);
   cam.position.set(P.x + dx * camD, Math.max(.35, ty + dy * camD), P.z + dz * camD); cam.lookAt(P.x, ty + Math.max(0, .35 - ty - dy * camD), P.z);
-  { const w = innerWidth, h = innerHeight, m = !ride ? 0 : h < 481 ? 1 : w < h ? 2 : 0; if (m !== view.m || w !== view.w || h !== view.h) { Object.assign(view, { m, w, h }); m ? cam.setViewOffset(w, h, m === 1 ? w * .14 : 0, m === 2 ? h * .13 : 0, w, h) : cam.clearViewOffset(); } }
+  { const w = innerWidth, h = innerHeight, m = !ride ? 0 : h < 481 ? 1 : w < h ? 2 : 0; if (m !== view.m || w !== view.w || h !== view.h) { Object.assign(view, { m, w, h }); m ? cam.setViewOffset(w, h, m === 1 ? w * -.14 : 0, m === 2 ? h * .13 : 0, w, h) : cam.clearViewOffset(); } }
   if (room) for (const o of room.group.children) if (o.userData.q !== undefined) o.visible = [cam.position.z > room.z0, cam.position.x < room.x1, cam.position.z < room.z1, cam.position.x > room.x0][o.userData.q];
   sky.position.copy(cam.position); city.tick(now); sun.target.position.set(P.x, 0, P.z); sun.position.set(P.x + 45, 80, P.z + 55);
   const t = target(); beam.visible = !!t && !room; if (t) { beam.position.set(t[0], 20, t[1]); beam.material.opacity = .28 + Math.sin(now * 4) * .08; }
@@ -1537,8 +1550,8 @@ function hud() {
   const t = target(), q = $('quest');
   if (room) { $('arr').style.display = 'none'; $('qT').textContent = roomOf.name; $('qD').textContent = quest || job ? 'Завдання чекає: вийди на вулицю' : `Твоя квартира, ${room.area} м²`; q.classList.remove('hot'); }
   else if (t) { const dx = t[0] - P.x, dz = t[1] - P.z, r = dx * Math.cos(yaw) - dz * Math.sin(yaw), f = -dx * Math.sin(yaw) - dz * Math.cos(yaw); $('arr').style.transform = `rotate(${Math.atan2(r, f)}rad)`; $('arr').style.display = ''; $('qT').textContent = t[2]; $('qD').textContent = Math.round(Math.hypot(dx, dz)) + ' м' + (t[3] ? ' · ' + t[3] : ''); q.classList.toggle('hot', !!t[4]); }
-  else { $('arr').style.display = 'none'; $('qT').textContent = 'Знайди людину з жовтим знаком'; $('qD').textContent = 'Вона дасть завдання'; q.classList.remove('hot'); }
-  if (!room) miniMap();
+  else { q.classList.remove('hot'); }
+  q.hidden = !room && !t;
 }
 // ---------- мінімапа ----------
 let base; const MS = 1.2, mp = v => (v + 170) * MS;
@@ -1548,15 +1561,17 @@ function drawMap() {
   for (const x of RX) k.fillRect(mp(x - half(x)), 0, half(x) * 2 * MS, 999); for (const z of RZ) k.fillRect(mp(-160), mp(z - 7), 242 * MS, 14 * MS);
   k.fillStyle = '#c9ab7c'; for (const b of solids) if (b.d - b.c < 100) k.fillRect(mp(b.a), mp(b.c), (b.b - b.a) * MS, (b.d - b.c) * MS);
 }
-function miniMap() {
-  const c = $('map'), k = c.getContext('2d'), W = c.width, z = .95; k.setTransform(1, 0, 0, 1, 0, 0); k.fillStyle = '#a5d17f'; k.fillRect(0, 0, W, W);
-  k.setTransform(z, 0, 0, z, W / 2 - mp(P.x) * z, W / 2 - mp(P.z) * z); k.drawImage(base, 0, 0);
+function miniMap() {           // угорі завжди те, що перед тобою
+  const c = $('map'), k = c.getContext('2d'), W = c.width, z = 1.2, R = W / 2 - 17, cs = Math.cos(yaw), sn = Math.sin(yaw); k.setTransform(1, 0, 0, 1, 0, 0); k.fillStyle = '#a5d17f'; k.fillRect(0, 0, W, W);
+  k.translate(W / 2, W / 2); k.rotate(yaw); k.scale(z, z); k.translate(-mp(P.x), -mp(P.z)); k.fillStyle = '#4aa3e0'; k.fillRect(mp(111), -900, 900, 2400); k.drawImage(base, 0, 0);
   const t = target(); if (t) { k.beginPath(); gmap.route(P.x, P.z, t[0], t[1]).forEach(([x, y], i) => i ? k.lineTo(mp(x), mp(y)) : k.moveTo(mp(x), mp(y))); k.strokeStyle = '#1f74f0'; k.lineWidth = 7; k.lineJoin = k.lineCap = 'round'; k.stroke(); }
-  const dot = (x, y, col, r = 9) => { const m = W / 2 - 16; let a = clamp((mp(x) - mp(P.x)) * z, -m, m), b = clamp((mp(y) - mp(P.z)) * z, -m, m); k.setTransform(1, 0, 0, 1, W / 2 + a, W / 2 + b); k.beginPath(); k.arc(0, 0, r, 0, 7); k.fillStyle = col; k.fill(); k.lineWidth = 3; k.strokeStyle = '#0b2350'; k.stroke(); };
+  const spot = (x, y) => { const a = (x - P.x) * MS * z, b = (y - P.z) * MS * z; let u = a * cs - b * sn, v = a * sn + b * cs; const d = Math.hypot(u, v); if (d > R) { u *= R / d; v *= R / d; } return [W / 2 + u, W / 2 + v]; };
+  const dot = (x, y, col, r = 9) => { const [u, v] = spot(x, y); k.setTransform(1, 0, 0, 1, u, v); k.beginPath(); k.arc(0, 0, r, 0, 7); k.fillStyle = col; k.fill(); k.lineWidth = 3; k.strokeStyle = '#0b2350'; k.stroke(); };
   if (!t || way) NPC.forEach(n => dot(n.x, n.z, '#ffd21f'));
   SPOT.forEach(s => dot(s.x, s.z, s.home ? '#23a05a' : s.id === 'post' ? '#ff7a35' : '#0a5fd6', s.id === 'post' ? 10 : 7)); if (job && ride !== job.van) dot(job.van.x, job.van.z, '#0b9a97', 8); if (t) dot(t[0], t[1], '#ff3b30', 11); live.list.forEach(o => dot(o.x, o.z, '#e0479e', 9)); if (mine && !ride) dot(mine.x, mine.z, '#fff', 6);
-  k.setTransform(1, 0, 0, 1, W / 2, W / 2); k.rotate(PI - P.h); k.beginPath(); k.moveTo(0, -15); k.lineTo(10, 11); k.lineTo(0, 5); k.lineTo(-10, 11); k.closePath(); k.fillStyle = '#e2322d'; k.fill(); k.lineWidth = 3; k.strokeStyle = '#fff'; k.stroke();
-  k.setTransform(1, 0, 0, 1, W - 62, W - 62); k.fillStyle = '#fff'; k.beginPath(); k.arc(26, 26, 27, 0, 7); k.fill(); k.strokeStyle = '#0b2350'; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); k.moveTo(29, 14); k.lineTo(38, 14); k.lineTo(38, 23); k.moveTo(37, 15); k.lineTo(29, 23); k.moveTo(23, 38); k.lineTo(14, 38); k.lineTo(14, 29); k.moveTo(15, 37); k.lineTo(23, 29); k.stroke();
+  { const u = W / 2 - sn * -(W / 2 - 15), v = W / 2 - cs * (W / 2 - 15); k.setTransform(1, 0, 0, 1, u, v); k.beginPath(); k.arc(0, 0, 14, 0, 7); k.fillStyle = '#0b2350'; k.fill(); k.fillStyle = '#fff'; k.font = '900 19px Rubik,sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText('П', 0, 1); }
+  k.setTransform(1, 0, 0, 1, W / 2, W / 2); k.rotate(PI - P.h + yaw); k.beginPath(); k.moveTo(0, -15); k.lineTo(10, 11); k.lineTo(0, 5); k.lineTo(-10, 11); k.closePath(); k.fillStyle = '#e2322d'; k.fill(); k.lineWidth = 3; k.strokeStyle = '#fff'; k.stroke();
+  k.setTransform(.92, 0, 0, .92, W * .5 + W * .5 * .707 - 34, W * .5 + W * .5 * .707 - 34); k.fillStyle = '#fff'; k.beginPath(); k.arc(26, 26, 27, 0, 7); k.fill(); k.strokeStyle = '#0b2350'; k.lineWidth = 5; k.lineCap = 'round'; k.beginPath(); k.moveTo(29, 14); k.lineTo(38, 14); k.lineTo(38, 23); k.moveTo(37, 15); k.lineTo(29, 23); k.moveTo(23, 38); k.lineTo(14, 38); k.lineTo(14, 29); k.moveTo(15, 37); k.lineTo(23, 29); k.stroke();
 }
 
 // ---------- запуск ----------
@@ -1575,15 +1590,15 @@ function choose(g) { save.g = g; for (const k of ['m', 'f']) $('pk' + k).setAttr
 function pickStart() { picking = paused = true; if (!save.g) save.g = 'm'; stageBuild(); choose(save.g); document.body.classList.add('picking'); $('pick').hidden = false; }
 function pickDone() { picking = paused = false; $('pick').hidden = true; document.body.classList.remove('picking'); scene.remove(stage.g); stage = null; dress(); me.visible = !ride; me.position.set(P.x, P.y, P.z); store(); $('map').hidden = !!room; hello(); live.start(); }
 $('pkm').onclick = () => choose('m'); $('pkf').onclick = () => choose('f'); $('pkGo').onclick = pickDone;
-const HELP = ['Ліва половина екрана — рух, права — камера. Кнопка внизу праворуч — дія. У машині є кермо, педалі та кнопки «Вперед» і «Назад». Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.', 'WASD або стрілки — рух, Shift — біг, пробіл — стрибок, E — дія, M — мапа, мишка — камера. У машині: W — газ, S — гальмо, A і D — кермо, R — вперед або назад, пробіл — ручник. Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.'];
+const HELP = ['Ліва половина екрана — рух, права — камера. Кнопка внизу праворуч — дія. У машині кермо праворуч, педалі ліворуч та кнопки «Вперед» і «Назад». Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.', 'WASD або стрілки — рух, Shift — біг, пробіл — стрибок, E — дія, M — мапа, мишка — камера. У машині: W — газ, S — гальмо, A і D — кермо, R — вперед або назад, пробіл — ручник. Збирай монети, бери завдання в людей із жовтим знаком і сідай у машини. На зелених позначках мапи продаються квартири, а на помаранчевій є робота на пошті. Натисни на мапу, щоб відкрити її на весь екран.'];
 function hello() { if (!save.seen) { save.seen = true; store(); dialog('Вітаємо в Києві!', document.body.classList.contains('touch') ? HELP[0] : HELP[1], [['Грати!']]); } }
-let last = 0, memT = 0, memP = '';
+let last = 0, mapT = 0, memT = 0, memP = '';
 function loop(t) {
   if (!running) return; requestAnimationFrame(loop);
   let dt = Math.min(.1, (t - last) / 1000 || 0); last = t;
   if (!paused) { const n = Math.ceil(dt / .034) || 1; for (let i = 0; i < n; i++) step(dt / n); }
   if (picking) return stageView(t / 1000); live.tick(dt); follow1(); if (gmap.on) return;
-  if (ride && !paused) drv.paint(); view(dt); if (t - hudT > 90) { hudT = t; hud(); }
+  if (ride && !paused) drv.paint(); view(dt); if (!room && t - mapT > 36) { mapT = t; miniMap(); } if (t - hudT > 90) { hudT = t; hud(); }
   if (t - memT > 10000 && !picking) { memT = t; const k = Math.round(P.x) + ',' + Math.round(P.z) + (quest ? quest.id + quest.i : ''); if (k !== memP) { memP = k; remember(); } }
 }
 function start() {
@@ -1600,7 +1615,160 @@ function start() {
 function stop() { if (running && !picking) remember(); running = false; if (live) live.stop(); if (drv) drv.free(); picking = false; $('pick').hidden = true; document.body.classList.remove('picking'); if (gmap) gmap.close(); closeD(); document.body.classList.remove('play'); $('game').hidden = true; }
 $('kyiv').onclick = start;
 addEventListener('pagehide', () => { if (running && !picking) remember(); });
+window.GAME = { ITEMS, HOMES, QUEST, NPC, PAY, save: () => save, running: () => running, inside: () => !!room, friends: () => live ? live.list.map(o => ({ n: o.n, x: o.x, z: o.z, id: o.id })) : [], way: w => { if (running) setWay(w); else way = w; }, pause: freezeAll };
 window.TUSOVKA = { cars, HOMES, enter, exitHome, homeSeed, stageView, get K() { return K; }, get job() { return job; }, get post() { return post; }, get client() { return client; }, solids, target, openMap, setWay, get gmap() { return gmap; }, get way() { return way; }, get drv() { return drv; }, get live() { return live; }, get cam() { return cam; }, get ren() { return ren; }, get sky() { return sky; }, get sun() { return sun; }, get room() { return room; }, get save() { return save; }, talk, shop, NPC, QUEST, P, step, view, hud, startQuest, get quest() { return quest; }, get ride() { return ride; }, get info() { return ren.info.render; }, look(y, p) { yaw = y; pitch = p; lastDrag = 1e9; camD = 99; }, freeze() { running = false; } };
+})();
+
+</script>
+<script>
+/* Тусовка UA — Василь, помічник гри. Працює без інтернету: відповідає зі своєї бази знань.
+   Ціни й нагороди бере просто з гри (window.GAME), тож вони завжди правильні.
+   Навчити новому: додай тему в TOPICS: { id, k: [головні слова], s: [додаткові], r: [шаблони], a: () => відповідь }. */
+(() => {
+const $ = id => document.getElementById(id), GM = () => window.GAME, sv = () => GM().save(), touch = () => matchMedia('(pointer:coarse)').matches;
+const N = s => s.toLowerCase().replace(/[’'ʼ`"«»]/g, '').replace(/[іїыйi]/g, 'и').replace(/[єэё]/g, 'е').replace(/ґ/g, 'г').replace(/ъ/g, '');
+const item = id => [...GM().ITEMS.shop, ...GM().ITEMS.auto].find(i => i[0] === id), cost = id => item(id)[3], home = id => GM().HOMES.find(h => h.id === id), pay = id => GM().QUEST[id].pay;
+const spot = h => [h.door[0] + Math.sin(h.door[2]) * 1.7, h.door[1] + Math.cos(h.door[2]) * 1.7];
+const go = (n, x, z) => ({ n, x, z }), GO = { shop: () => go('Магазин', 17.2, 37.5), auto: () => go('Автосалон', -90.5, 37.5), post: () => go('Лелека Пошта', 86, -42), home: id => go(home(id).name, ...spot(home(id))), npc: id => { const n = GM().NPC.find(n => n.id === id); return go(n.name, n.x, n.z); } };
+const money = () => sv().money, enough = c => money() >= c ? `У тебе ${money()} грн, тож вистачає!` : `У тебе ${money()} грн, бракує ще ${c - money()} грн.`;
+const WHERE = { panel: 'у кварталі багатоповерхівок за парком Шевченка', podil: 'на Подолі, поруч з Андріївською церквою', gate: 'біля Золотих воріт', river: 'у кварталі біля Набережної', khr: 'на Хрещатику' };
+const how = (t, p) => touch() ? t : p;
+function advice() {
+  const s = sv(), m = s.money, own = Object.keys(s.homes || {}), q = ['cat', 'pizza', 'tour', 'race'].filter(i => !(s.done || {})[i]);
+  if (q.length) return { t: `Спробуй завдання «${GM().QUEST[q[0]].title}»: за нього дають ${pay(q[0])} грн. Його дає ${GM().NPC.find(n => n.id === q[0]).name}.`, go: GO.npc(q[0]), more: ['Як заробити гроші?', 'Що можна купити?'] };
+  const h = GM().HOMES.filter(h => !own.includes(h.id)).sort((a, b) => a.cost - b.cost)[0];
+  if (h) return m >= h.cost ? { t: `У тебе ${m} грн. Цього вистачить на «${h.name}» за ${h.cost} грн!`, go: GO.home(h.id), more: ['Як купити квартиру?'] } : { t: `Наступна мета: «${h.name}» за ${h.cost} грн. Бракує ${h.cost - m} грн. Найшвидше назбирати на пошті.`, go: GO.post(), more: ['Як працювати на пошті?', 'Як заробити гроші?'] };
+  if (!(s.own || []).includes('sport')) return { t: `Квартири всі твої! Лишився спорткар за ${cost('sport')} грн.`, go: GO.auto(), more: ['Яка машина найшвидша?'] };
+  return { t: 'Ого, у тебе вже є все! Клич друзів і влаштовуйте перегони вулицями Києва.', more: ['Як грати з друзями?', 'Які місця подивитися?'] };
+}
+const quest = (id, extra) => () => { const q = GM().QUEST[id], n = GM().NPC.find(n => n.id === id); return { t: `Завдання «${q.title}» дає ${n.name}. Нагорода: ${q.pay} грн.\n${extra}\nПідійди, натисни «Поговорити» і «Беруся!». Його можна проходити скільки завгодно разів.`, go: GO.npc(id), more: ['Які ще є завдання?', 'Як заробити гроші?'] }; };
+const thing = id => () => { const [, slot, n, c] = item(id), have = (sv().own || []).includes(id); return { t: have ? `${n}: це вже твоє! Одягти або зняти можна в магазині.` : `${n} коштує ${c} грн.${id === 'fast' ? ' У них бігаєш на 30% швидше.' : ''} Продається в магазині на Хрещатику. ${enough(c)}`, go: GO.shop(), more: ['Що є в магазині?', 'Як заробити гроші?'] }; };
+const flat = id => () => { const h = home(id), own = (sv().homes || {})[id]; return { t: own ? `«${h.name}» уже твоя! Вона ${WHERE[id]}. Підійди до дверей і натисни «Зайти додому».` : `«${h.name}» коштує ${h.cost} грн. Вона ${WHERE[id]}. ${enough(h.cost)}\nПідійди до зелених дверей із табличкою «Квартири» і натисни «Купити квартиру».`, go: GO.home(id), more: ['Які ще є квартири?', 'Що таке новий ремонт?'] }; };
+const place = (n, t, x, z) => () => ({ t, go: go(n, x, z), more: ['Які ще місця подивитися?'] });
+
+const TOPICS = [
+  { id: 'hello', r: ['^(привіт|прив|вітаю|хай|хелло|здоров|добр|салют|ку|hello|hi)( |!|,|$)'], a: () => ({ t: `Привіт${window.SOC && SOC.name ? ', ' + SOC.name : ''}! Я Василь. Питай про гру що завгодно: гроші, квартири, машини, пошту, чат.`, more: ['Що мені робити?', 'Як купити квартиру?', 'Як заробити гроші?'] }) },
+  { id: 'thanks', k: ['дякую', 'дяки', 'спасиб', 'дякс'], a: () => ({ t: 'Нема за що! Питай ще, як буде треба.' }) },
+  { id: 'bye', r: ['^(бувай|пока|па|до побачення|допобачення)( |!|$)'], a: () => ({ t: 'Бувай! Гарної гри в Києві!' }) },
+  { id: 'who', r: ['(хто|кто) ти', 'ти (хто|кто|справжн|робот|бот|людина|ші|живи)', 'як тебе (звати|звуть)', 'что ти (умееш|знаеш)', '(що|шо) ти (вмієш|умієш|знаєш)'], k: ['василь', 'асистент'], a: () => ({ t: 'Я Василь, помічник у грі «Тусовка UA». Я не людина, а програма: знаю правила гри, ціни, завдання й керування. Про інші речі, на жаль, не розкажу.', more: ['Що мені робити?', 'Що можна купити?', 'Як грати з друзями?'] }) },
+  { id: 'next', w: 5, r: ['(що|шо|что) (мені |мне |тут |далі |дальше |треба |потрібно |можна |нужно |можно )*(робити|робит|роблю|делат|делать)( |$)(?!з |из |із )', 'з чого (почати|починати)', 'с чего нач', 'мені нудно', 'мне скучно'], k: ['порад', 'порадь', 'нудно', 'скучно'], a: advice },
+  { id: 'about', r: ['(виграти|виграть|пройти) (цю )?гру', 'про що (гра|ця)', 'як грати$', 'як (в це|у це|в цю гру|у цю гру) грати', 'как играть$', 'який сенс', 'яка мета', '(правила|принцип)[а-я]* гри'], k: ['сенс', 'прикол', 'правил', 'принцип', 'пройти гру'], a: () => ({ t: 'Ти живеш у Києві: гуляєш містом, їздиш машинами, виконуєш завдання, працюєш на пошті й заробляєш гроші. За них купуєш одяг, авто та квартири. А ще тут можна зустрітися з друзями.\nГоловної мети немає, вибираєш сам.', more: ['Що мені робити?', 'Як заробити гроші?', 'Яке керування?'] }) },
+  // гроші
+  { id: 'balance', r: ['скільки (в|у) мене', 'сколько у меня', 'мій баланс', 'мої гроші', 'моих денег'], a: () => ({ t: `У тебе зараз ${money()} грн.`, more: ['На що мені вистачить?', 'Як заробити гроші?'] }) },
+  { id: 'afford', r: ['(на )?(що|шо) (мені |я )?(вистач|хватит)', 'на что (мне )?хватит', '(що|шо|что) (я )?(можу|могу) купит'], a: () => { const m = money(), s = sv(), L = [...GM().ITEMS.shop, ...GM().ITEMS.auto].filter(i => !(s.own || []).includes(i[0]) && i[3] <= m).map(i => `${i[2]} (${i[3]} грн)`).concat(GM().HOMES.filter(h => !(s.homes || {})[h.id] && h.cost <= m).map(h => `${h.name} (${h.cost} грн)`)); return { t: L.length ? `У тебе ${m} грн. Можеш купити:\n• ${L.join('\n• ')}` : `У тебе ${m} грн, поки що ні на що нове не вистачає. Зараз навчу, як заробити!`, more: ['Як заробити гроші?', 'Як купити квартиру?'] }; } },
+  { id: 'best', r: ['(найшвидш|швидше|найкращ|найбільш|быстрее|быстро|багато|много|швидко|легко)[а-я]* .*(грош|зароб|денег|деньг|назбира|заработ)', '(зароб|грош|назбира|денег|заработ)[а-я]* .*(швидк|швидш|быстр|багато|много|найкращ|легк)', 'фарм'], a: () => ({ t: `Найбільше платить «Лелека Пошта»: ${GM().PAY} грн за кожен метр. Далека посилка дає понад 500 грн за одну поїздку!\nДалі йдуть «Екскурсія Києвом» (${pay('tour')} грн) і «Перегони» (${pay('race')} грн). Дорогою збирай монети, по 5 грн кожна.`, go: GO.post(), more: ['Як працювати на пошті?', 'Які є завдання?'] }) },
+  { id: 'earn', r: ['(мало|немає|нема|бракує|вистача|нету|нет|закінч)[а-я]* .*(грош|денег)', '(грош|денег)[а-я]* .*(мало|немає|нема|бракує|не вистача|нет)', 'розбагат', 'бідний', 'бідна', 'бедн'], k: ['зароб', 'заработ', 'грош', 'деньг', 'денег', 'гривн', 'грн', 'бабк', 'бабло'], s: ['як', 'де', 'взяти', 'отрима', 'де взят', 'гдe'], a: () => ({ t: `Є три способи заробити:\n• Робота на пошті: ${GM().PAY} грн за кожен метр дороги до отримувача.\n• Завдання: від ${pay('cat')} до ${pay('tour')} грн. Їх дають люди з жовтим знаком оклику.\n• Монети на вулицях: по 5 грн.`, go: GO.post(), more: ['Як заробити найшвидше?', 'Як працювати на пошті?', 'Які є завдання?'] }) },
+  { id: 'coins', k: ['монет', 'коин'], a: () => ({ t: 'Золоті монети лежать на тротуарах по всьому місту. Кожна дає 5 грн. Просто пробіжи або проїдь крізь неї. Зібрана монета з\'явиться знову десь за півтори хвилини.', more: ['Як заробити найшвидше?'] }) },
+  { id: 'cheat', k: ['чит', 'чіт', 'взлом', 'злам', 'безкінечн', 'бесконечн', 'накрут', 'хак'], r: ['промокод'], a: () => ({ t: 'Читів і промокодів у грі немає, і це добре: так чесно для всіх. Але я підкажу, де платять найбільше!', more: ['Як заробити найшвидше?'] }) },
+  // квартири
+  { id: 'redo', k: ['ремонт', 'мебл', 'мебел', 'шпалер', 'обої', 'інтерєр', 'перероб', 'диван'], a: () => ({ t: 'Зайди у свою квартиру, відійди від дверей і натисни «Новий ремонт». За 60 грн усе зміниться на випадкове: меблі, шпалери, підлога, планування.\nПовернути старий вигляд не можна, тож подумай двічі. Окремо вибрати диван чи колір поки не можна.', more: ['Як купити квартиру?'] }) },
+  { id: 'homeOut', r: ['(вийти|вихід|выйти|вийду).*(квартир|дом|хат)', '(квартир|дом)[а-я]* .*(вийти|вихід|выйти)'], a: () => ({ t: 'Підійди до дверей (вони там, де ти з\'являєшся) і натисни «Вийти на вулицю».' }) },
+  { id: 'homeSame', r: ['(однаков|різн|одинаков|інш)[а-я]* .*(квартир|кімнат)', '(квартир|кімнат)[а-я]* .*(однаков|різн|одинаков)'], a: () => ({ t: 'Ні, квартири в усіх різні. Розмір, меблі, шпалери, підлога й картини вибираються випадково для кожного гравця.', more: ['Що таке новий ремонт?'] }) },
+  { id: 'guest', r: ['(зайти до друг|прийти до|запрос[а-я]* .*(квартир|дом|хат))'], k: ['гості'], a: () => ({ t: 'У гості в квартиру поки не можна: коли ти вдома, інші тебе не бачать. А на вулиці можна гуляти разом.', more: ['Як грати з друзями?'] }) },
+  { id: 'fl_panel', k: ['багатоповерх', 'панельк', 'многоэтаж'], r: ['найдешевш[а-я]* (квартир|дом|хат)', 'сам[а-я]* деш[а-я]* (квартир|хат)'], w: 9, a: flat('panel') },
+  { id: 'fl_podil', r: ['квартир[а-я]* .*подол', 'подол[а-я]* .*квартир'], a: flat('podil') }, { id: 'fl_gate', r: ['квартир[а-я]* .*(золот|ворот)', '(золот|ворот)[а-я]* .*квартир'], a: flat('gate') },
+  { id: 'fl_river', r: ['квартир[а-я]* .*(дніпр|набереж|річк|рек)', '(дніпр|вид)[а-я]* .*квартир'], a: flat('river') }, { id: 'fl_khr', r: ['квартир[а-я]* .*хрещ', 'хрещ[а-я]* .*квартир', '(найдорожч|найкращ|найбільш)[а-я]* (квартир|хат|дом)', 'сам[а-я]* (дорог|крут)[а-я]* (квартир|хат)'], w: 9, a: flat('khr') },
+  { id: 'homes', r: ['зелен[а-я]* двер'], k: ['квартир', 'хат', 'житл', 'нерухом', 'будинок', 'домик', 'дом', 'дім', 'апартам'], s: ['купит', 'скільки', 'кошт', 'ціна', 'де', 'як', 'продаж', 'оренд'], a: () => { const s = sv(), L = GM().HOMES.map(h => `• ${h.name}: ${(s.homes || {})[h.id] ? 'твоя!' : h.cost + ' грн'}`).join('\n'), n = GM().HOMES.filter(h => !(s.homes || {})[h.id])[0]; return { t: `Щоб купити квартиру:\n1. Натисни на маленьку мапу. Квартири позначені зеленими будиночками.\n2. Вибери квартиру й натисни «Прокласти маршрут».\n3. Підійди до зелених дверей із табличкою «Квартири».\n4. Натисни «Купити квартиру» і підтверди.\n\nЦіни:\n${L}\n\nУ тебе зараз ${s.money} грн.`, go: n && GO.home(n.id), more: ['Як заробити гроші?', 'Що таке новий ремонт?', 'Чи в усіх квартири однакові?'] }; } },
+  // магазин
+  { id: 'it_vysh', k: ['вишиван', 'вышиван'], a: thing('vysh') }, { id: 'it_wreath', k: ['вінок', 'вінк', 'венок'], a: thing('wreath') }, { id: 'it_cap', k: ['кепк', 'шапк'], a: thing('cap') }, { id: 'it_hoodie', k: ['худі', 'кофт'], a: thing('hoodie') }, { id: 'it_fast', k: ['кросівк', 'кросовк', 'взутт'], a: thing('fast') },
+  { id: 'wear', r: ['(зняти|снять|переодяг|переодет|одягти|одеть|надіти)', '(змінит|помінят|поменят)[а-я]* .*(одяг|одежд|кепк|футболк|шмот)'], k: ['переодяг', 'зняти'], a: () => ({ t: 'Куплений одяг одягається сам. Щоб зняти або змінити його, зайди в магазин: там біля кожної твоєї речі є «Одягти» або «Зняти».', go: GO.shop(), more: ['Що є в магазині?', 'Як змінити персонажа?'] }) },
+  { id: 'shop', k: ['магазин', 'одяг', 'одежд', 'речі', 'вещи', 'шмот', 'скін', 'скин'], r: ['(що|шо|что) (тут |там )?(можна|можно) купит', '(скільки|сколько) (все )?(кошту|стоит)[а-я]*( все)?$', '(ціни|цены|прайс)'], s: ['купит', 'скільки', 'де'], a: () => ({ t: `Магазин стоїть на Хрещатику, на мапі це синя позначка. Там є:\n${GM().ITEMS.shop.map(i => `• ${i[2]}: ${i[3]} грн`).join('\n')}\nМашини продаються в автосалоні, а квартири — біля зелених дверей.`, go: GO.shop(), more: ['Які є машини?', 'Як купити квартиру?', 'На що мені вистачить?'] }) },
+  // машини
+  { id: 'callcar', r: ['(виклика|вызва|подат)[а-я]* .*(авт|машин|тачк)', '(мо[яєюї]|моя|мою|мое|моей|моє)( власн[а-я]*)? (авт|машин|тачк)'], a: () => sv().car ? { t: how('Твоє авто можна викликати кнопкою «Моє авто» праворуч унизу.', 'Твоє авто можна викликати кнопкою «Моє авто» або клавішею C.') + ' Воно з\'явиться на найближчій дорозі. Зсередини квартири чи з іншої машини викликати не можна.' } : { t: 'Власної машини в тебе ще немає. Її можна купити в автосалоні, а поки сідай у будь-яке припарковане авто, це безкоштовно.', go: GO.auto(), more: ['Які є машини?', 'Як сісти в машину?'] } },
+  { id: 'exitcar', r: ['(вийти|вилізти|выйти|вылез|вихід)[а-я]* .*(машин|авт|тачк|бусик)'], a: () => ({ t: 'Зупинись і натисни «Вийти з авто»' + how(' над кермом.', ' або клавішу E.') + ' На ходу кнопка не з\'являється.' }) },
+  { id: 'entercar', r: ['(сісти|відкрит|открыт|сест|сядь|залізти|сідати|взяти|украсти|вкрасти|угнать)[а-я]* .*(машин|авт|тачк)', 'де .*(взяти|знайти) .*(машин|авт)', 'де(гe)? .*(машин|авт[оі])$'], a: () => ({ t: 'Підійди до припаркованої машини й натисни «Сісти в авто»' + how('.', ' або клавішу E.') + ' Усі припарковані машини безкоштовні, на мапі вони позначені сірим. У ті, що їдуть самі, сісти не можна.', more: ['Як кермувати?', 'Які є машини?'] }) },
+  { id: 'reverse', r: ['(їхати|здати|поїхати|ехать|сдать|рух|хід)[а-я]* .*назад', 'задн[а-я]* (хід|ход)', '^як назад', 'не (їде|едет)[а-я]* назад'], k: ['задній', 'задом'], a: () => ({ t: 'Спершу зупинись. Потім натисни «Назад»' + how('', ' або клавішу R') + ' і тисни газ. Щоб знову їхати вперед, зупинись і натисни «Вперед».' }) },
+  { id: 'fastcar', r: ['(найшвидш|швидш|быстр|швидк)[а-я]* .*(машин|авт|тачк)', '(машин|авт|тачк)[а-я]* .*(найшвидш|швидк|быстр)', 'яка швидкість', '(машин|авт|тачк)[а-я]* .*(повільн|медлен)'], a: () => ({ t: 'Найшвидший спорткар: до 126 км/год. Далі позашляховик, до 90. Бусик пошти їде до 86, а звичайні машини — до 68 км/год.', go: GO.auto(), more: ['Скільки коштує спорткар?'] }) },
+  { id: 'sport', k: ['спорткар', 'спортивн', 'гоночн'], a: () => ({ t: (sv().own || []).includes('sport') ? 'Спорткар уже твій! Викликай його кнопкою «Моє авто».' : `Спорткар коштує ${cost('sport')} грн і їде до 126 км/год. Продається в автосалоні. ${enough(cost('sport'))}`, go: GO.auto(), more: ['Як викликати мою машину?', 'Як заробити гроші?'] }) },
+  { id: 'suv', k: ['позашлях', 'джип', 'внедорож'], a: () => ({ t: (sv().own || []).includes('suv') ? 'Позашляховик уже твій! Викликай його кнопкою «Моє авто».' : `Позашляховик коштує ${cost('suv')} грн і їде до 90 км/год. Продається в автосалоні. ${enough(cost('suv'))}`, go: GO.auto(), more: ['Як викликати мою машину?'] }) },
+  { id: 'crash', r: ['(розби|зламат|полам|врізат|аварі|сломат|разби|врезат|збила|збив|збит|сбила)[а-я]*'], k: ['бензин', 'пальн', 'заправ', 'ламаєт', 'авар'], a: () => ({ t: 'Машини в грі не ламаються, а бензин не закінчується. Якщо врізатися, просто загальмуєш. Перехожі відскакують, тож нікому не боляче.' }) },
+  { id: 'stuck', r: ['застряг', 'застрял', 'не їде(?!.*назад)', 'не едет(?!.*назад)', 'не можу (виїхати|вийти|рухат)'], k: ['застряг', 'застрял'], a: () => ({ t: 'Спробуй так:\n1. Зупинись, натисни «Назад» і трохи від\'їдь.\n2. Якщо не вийшло, вийди з авто й візьми інше.\n3. Якщо зовсім нічого не допомагає, натисни «Меню» і зайди в Київ ще раз.' }) },
+  { id: 'drive', r: ['(поверн|повертат|поворот)[а-я]*( |$)', 'розверн', 'разверн', '(як|как) .*(їздит|їхат|водит|керу|кермув|ездит|ехат|поворач)', '(^| )(що|где|де) (.* )?(газ|гальм|тормоз)[а-я]*( |$)'], k: ['ручник', 'кермо', 'руль', 'педал', 'гальм', 'тормоз', 'газ', 'кермув', 'коробк', 'передач'], s: ['машин', 'авт'], a: () => ({ t: how('У машині праворуч кермо: тягни його вбік, щоб повернути. Ліворуч педалі: велика — газ, менша — гальмо. Над ними кнопки «Вперед» і «Назад». Швидкість набирається сама, коли тиснеш газ.', 'У машині: W — газ, S — гальмо, A і D — кермо, R — вперед або назад, пробіл — ручник, E — вийти.'), more: ['Як їхати назад?', 'Як вийти з машини?'] }) },
+  { id: 'cars', k: ['машин', 'авто', 'автосалон', 'тачк', 'автомоб'], s: ['купит', 'скільки', 'кошт', 'яки', 'де', 'салон'], a: () => ({ t: `В автосалоні є:\n${GM().ITEMS.auto.map(i => `• ${i[2]}: ${i[3]} грн`).join('\n')}\nСвоє авто можна викликати до себе будь-коли. А в припарковані машини сідай безкоштовно, купувати їх не треба.`, go: GO.auto(), more: ['Як сісти в машину?', 'Яка машина найшвидша?', 'Як викликати мою машину?'] }) },
+  // робота
+  { id: 'postquit', r: ['(закінч|звільн|кинути|покинут|уволит|законч|скасув)[а-я]* .*(пошт|робот|змін|работ|почт)', 'звільнит'], a: () => ({ t: 'Повернись у відділення, відкрий «Лелека Пошта» і вибери «Закінчити зміну». Гроші за доставлені посилки вже твої, а от за недоставлену не заплатять.', go: GO.post() }) },
+  { id: 'postwhere', w: 8, r: ['(пошт|почт|відділен)[а-я]* де( |$)', 'де .*(пошт|відділен|почт)', 'где .*(почт|отделен)'], a: () => ({ t: '«Лелека Пошта» стоїть біля Дніпра, на Набережній, навпроти Майдану. На мапі це помаранчева позначка.', go: GO.post(), more: ['Як працювати на пошті?'] }) },
+  { id: 'post', k: ['працюв', 'отримувач', 'адресат', 'пошт', 'посилк', 'посылк', 'почт', 'курєр', 'курьер', 'лелек', 'бусик', 'робот', 'работ', 'доставк', 'відділен'], s: ['як', 'влаштув', 'скільки', 'плат'], a: () => ({ t: `Як працювати на «Лелека Пошті»:\n1. Під'їдь до відділення біля Дніпра (помаранчева позначка) і натисни «Влаштуватися».\n2. Отримаєш форму, бусик і посилку.\n3. Їдь за синьою лінією до людини, яка махає рукою.\n4. Пригальмуй і натисни «Віддати посилку».\n5. Повернись у відділення: бери нову або закінчуй зміну.\nПлатять ${GM().PAY} грн за метр: 100 м — це ${GM().PAY * 100} грн.`, go: GO.post(), more: ['Як закінчити зміну?', 'Як заробити найшвидше?'] }) },
+  // завдання
+  { id: 'q_cat', k: ['мурчик', 'кіт', 'кот', 'кота', 'бабус', 'галя', 'галі'], a: quest('cat', 'Мурчик чекає біля Золотих воріт. Підійди до нього, і він побіжить за тобою. Потім поверни його бабусі.') },
+  { id: 'q_pizza', k: ['піц', 'пиц', 'марко'], a: quest('pizza', 'Треба розвезти три піци за обмежений час. Краще сядь у машину: пішки можна не встигнути.') },
+  { id: 'q_tour', k: ['екскурс', 'экскурс', 'соломі', 'гід'], a: quest('tour', 'Обійди п\'ять місць: Майдан, Софію, Золоті ворота, телевежу й Батьківщину-мати. Часу скільки завгодно.') },
+  { id: 'q_race', k: ['перегон', 'гонк', 'гонщик', 'тарас', 'гонки'], a: quest('race', 'Спершу сядь у машину: біла стоїть зовсім поруч. Проїдь усі точки, поки не скінчився час. Стрілка й синя лінія підкажуть дорогу.') },
+  { id: 'qcancel', r: ['(скасув|відмов|відмін|отмен|отказ)[а-я]* .*(завдан|квест|задан)', '(завдан|квест|задан)[а-я]* .*(скасув|відмов|відмін|отмен)'], a: () => ({ t: 'Підійди до того, хто дав завдання, натисни «Поговорити» і вибери «Відмовитися від завдання». Потім можна взяти інше.' }) },
+  { id: 'quests', k: ['завдан', 'квест', 'задан', 'місі', 'мисси'], r: ['жовт[а-я]* (знак|конус|оклик)', 'знак оклику'], a: () => ({ t: `Завдання дають люди з жовтим знаком оклику над головою:\n${['cat', 'pizza', 'race', 'tour'].map(i => `• ${GM().QUEST[i].title}: ${pay(i)} грн${(sv().done || {})[i] ? ' (уже проходив)' : ''}`).join('\n')}\nОдночасно можна мати лише одне завдання, а під час зміни на пошті жодного.`, go: GO.npc('cat'), more: ['Як проходити перегони?', 'Де кіт Мурчик?', 'Як скасувати завдання?'] }) },
+  // мапа й місця
+  { id: 'way', k: ['маршрут', 'мітк', 'навігат', 'навигат', 'стрілк'], r: ['прокла[а-я]*', 'постав[а-я]* мітк', '(синя|блакитн)[а-я]* ліні', '(жовт|синя)[а-я]* стріл'], a: () => ({ t: 'Натисни на маленьку мапу, вибери позначку й натисни «Прокласти маршрут». Синя лінія та стрілка поведуть до місця.\nМожна натиснути й на порожнє місце на мапі та поставити власну мітку. Щоб прибрати її, натисни на червону зірку на мапі й «Прибрати мітку».', more: ['Що означають кольори на мапі?'] }) },
+  { id: 'mapcolor', r: ['(кольор|колір|цвет|позначк|значк|крапк|точк)[а-я]* .*(мап|карт)', '(мап|карт)[а-я]* .*(кольор|цвет|позначк|значк|крапк)', '(що|шо) означа', '(рожев|зелен|син|фіолет|червон|помаранч|жовт|сір)[а-я]* (точк|крапк|позначк|будин|кружеч|значк|зірк)'], k: ['позначк'], a: () => ({ t: 'Кольори на мапі:\n• Жовтий: завдання\n• Помаранчевий: робота на пошті\n• Синій: магазин і автосалон\n• Зелений: квартири\n• Фіолетовий: цікаві місця (на великій мапі)\n• Рожевий: інші гравці\n• Червоний: куди їхати зараз\nЛітера «П» на маленькій мапі показує північ.' }) },
+  { id: 'map', r: ['(користув|пользова)[а-я]* .*(мап|карт)'], k: ['мап', 'карт', 'мапою', 'картой'], s: ['відкри', 'де', 'як'], a: () => ({ t: 'Маленька мапа вгорі праворуч крутиться разом із тобою: вгорі те, що попереду. Натисни на неї' + how('', ' або на клавішу M') + ', і відкриється велика. Велику можна водити, наближати й натискати на позначки.', more: ['Як прокласти маршрут?', 'Що означають кольори на мапі?'] }) },
+  ...[['maidan', ['майдан', 'монумент', 'фонтан', 'глобус'], 'Майдан Незалежності', 'Майдан стоїть біля Хрещатика. Там монумент, два фонтани, готель «Україна» й годинник на вежі. Гарне місце для зустрічі з друзями!', 13, -37.5], ['sofia', ['софі', 'софия'], 'Софія Київська', 'Софія Київська: собор, якому близько тисячі років, і висока блакитна дзвіниця.', -40, -85], ['mykh', ['михайлів'], 'Михайлівський собор', 'Михайлівський собор блакитний, із золотими банями.', -98, -83], ['andr', ['андрії'], 'Андріївська церква', 'Андріївська церква стоїть на Подолі, між кольоровими будиночками.', 40, -83], ['gate', ['ворота', 'воріт'], 'Золоті ворота', 'Золоті ворота за Ярослава Мудрого були головною брамою Києва. Саме там ховається кіт Мурчик!', -84, -37.5], ['tower', ['телевеж', 'телебаш'], 'Телевежа', 'Телевежа — найвища споруда міста, її видно здалеку. Справжня має висоту 385 метрів.', -112, 84], ['mother', ['батьківщин', 'статуя', 'родина мать'], 'Батьківщина-мати', 'Батьківщина-мати стоїть над Дніпром із мечем і щитом. На щиті тризуб.', 83, 112], ['lavra', ['лавр'], 'Лаврська дзвіниця', 'Лаврська дзвіниця має чотири яруси й золоту баню. Вона біля Дніпра.', 83, 58], ['univ', ['червоний корпус', 'універс', 'корпус'], 'Червоний корпус', 'Червоний корпус університету стоїть біля парку Шевченка, його легко впізнати за кольором.', -67, 37.5], ['park', ['парк', 'шевченк'], 'Парк Шевченка', 'Парк Шевченка: дерева, лавки й пам\'ятник. Поруч живе бабуся Галя.', -13, 37.5]].map(([id, k, n, t, x, z]) => ({ id: 'pl_' + id, k, a: place(n, t, x, z) })),
+  { id: 'bridge', k: ['міст', 'мост', 'лівий берег', 'левый берег', 'дніпр', 'річк', 'плават', 'плавать'], r: ['лів[а-я]* берег'], a: () => ({ t: 'Через міст поки не проїдеш: «Лівий берег — скоро». Плавати в Дніпрі теж не можна.' }) },
+  { id: 'places', k: ['погуля', 'місця', 'місце', 'пам\'ятк', 'достоприм', 'цікав'], s: ['подивит', 'які', 'гарн'], a: () => ({ t: 'У грі є Майдан, Софія Київська, Михайлівський собор, Андріївська церква, Золоті ворота, Червоний корпус, парк Шевченка, телевежа, Батьківщина-мати та Лаврська дзвіниця. На великій мапі вони фіолетові.\nА якщо взяти завдання «Екскурсія», за прогулянку ще й заплатять!', go: GO.npc('tour'), more: ['Де Батьківщина-мати?', 'Як пройти екскурсію?'] }) },
+  // друзі й чат
+  { id: 'chatcode', r: ['(код|приватн|секретн)[а-я]* .*чат', 'чат[а-я]* .*(код|приватн|секретн)', '(створ|зроби|создат)[а-я]* .*чат', 'де .*код', '(^| )код( |$)'], k: ['приватн'], a: () => ({ t: 'Приватний чат: «Чат» → «Приватний».\n• Щоб створити свій, унизу введи назву й натисни «Створити». Він з\'явиться в бібліотеці, а код побачиш угорі чату.\n• Щоб зайти до друга, попроси в нього код і введи його в «Увійти за кодом».\nКод бачить лише власник чату.', more: ['Як видалити чат?', 'Що таке фільтр?'] }) },
+  { id: 'chatdel', w: 12, r: ['(видал|вийти|удал|выйти)[а-я]* .*чат', 'чат[а-я]* .*(видал|удал)'], a: () => ({ t: 'Відкрий приватний чат: угорі є «Видалити чат», якщо він твій, або «Вийти з чату», якщо чужий. Видалений чат зникає для всіх. Загальний чат видалити не можна.' }) },
+  { id: 'filter', k: ['фільтр', 'фильтр', 'мат', 'лайк', 'матюк', 'зірочк'], a: () => ({ t: 'Фільтр ховає погані слова за зірочками. Він увімкнений, а вимкнути його можна кнопкою «Фільтр» угорі чату. Діє тільки на твоєму екрані.' }) },
+  { id: 'chatold', r: ['(зник|пропа|історі|старі)[а-я]* .*(повідомл|чат|сообщ)', '(повідомл|сообщ)[а-я]* .*(зник|пропа|зберіг)'], a: () => ({ t: 'У чаті видно останні 100 повідомлень. Старіші за тиждень можуть зникати.' }) },
+  { id: 'chat', k: ['чат', 'повідомл', 'написат', 'сообщен', 'спілкув'], a: () => ({ t: 'Натисни «Чат» у меню. Є загальний, його бачать усі гравці, і приватні, куди заходять за кодом.\nНе пиши в загальному чаті адресу, телефон чи паролі.', more: ['Як створити приватний чат?', 'Що таке фільтр?'] }) },
+  { id: 'nofriend', r: ['не (бачу|видно|вижу)[а-я]* .*(друг|гравц|нікого)', '(друг|гравц)[а-я]* .*не (видно|бачу|бачит|зявля|показу)'], a: () => ({ t: 'Перевірте разом:\n1. Обоє зайшли саме в «Київ Online», а не сидять у меню.\n2. Обоє оновили сторінку, щоб версія була найновіша.\n3. Ніхто не у квартирі: там гравця не видно.\nПотім подивись на мапу: друг позначений рожевим.', more: ['Як знайти друга на мапі?'] }) },
+  { id: 'findfriend', r: ['(знайти|найти|шукат|зустріт|де)[а-я]* .*(друг|друз|гравц|игрок)'], a: () => { const L = GM().friends(); return { t: (L.length ? `Зараз у Києві: ${L.map(f => f.n).join(', ')}.\n` : '') + 'Відкрий велику мапу. Друзі там рожеві. Натисни на друга й «Прокласти маршрут»: стрілка вестиме до нього, навіть якщо він рухається.', go: L[0] && { n: L[0].n, x: L[0].x, z: L[0].z, id: L[0].id }, more: ['Чому я не бачу друга?'] }; } },
+  { id: 'friends', r: ['запрос[а-я]* .*(друг|друз)', 'покликат'], k: ['друз', 'друг', 'мультиплеєр', 'мультиплеер', 'онлайн', 'online', 'разом', 'вместе', 'гравц', 'игрок'], a: () => ({ t: 'Надішли другові посилання на гру. Коли ви обоє зайдете в «Київ Online», побачите одне одного на вулицях і на мапі. Місць у місті 20.\nЗавдання, гроші й посилки в кожного свої.', more: ['Як знайти друга на мапі?', 'Чому я не бачу друга?', 'Як створити приватний чат?'] }) },
+  // персонаж, керування, налаштування
+  { id: 'char', k: ['персонаж', 'хлопц', 'хлопець', 'дівчин', 'девочк', 'мальчик', 'зовнішн'], a: () => ({ t: 'Хлопця чи дівчину вибираєш щоразу, коли заходиш у «Київ Online». Щоб змінити зараз, натисни «Меню» і зайди в Київ ще раз. Гроші, речі й квартири лишаються, прогрес один на двох.' }) },
+  { id: 'name', k: ['імя', 'имя', 'нік', 'ник', 'імен'], s: ['змінит', 'помінят'], a: () => ({ t: 'Ім\'я міняється в головному меню: під назвою гри є кнопка «Змінити». Воно має бути від 2 до 16 символів і не повторюватися: «Макс» і «макс» — це те саме ім\'я.' }) },
+  { id: 'jump', k: ['стрибат', 'стрибн', 'стрибок', 'прыг'], a: () => ({ t: how('Стрибок — біла кнопка праворуч унизу.', 'Стрибок — пробіл.') + ' На дахи застрибнути не вийде.' }) },
+  { id: 'run', k: ['бігат', 'біг', 'бігти', 'бегат', 'бежат'], a: () => ({ t: how('Щоб бігти, відтягни круглий джойстик до самого краю.', 'Щоб бігти, тримай Shift разом із W.') + ` А «Швидкі кросівки» за ${cost('fast')} грн додають ще 30% швидкості.`, go: GO.shop() }) },
+  { id: 'camera', k: ['камер', 'огляд', 'оглян'], a: () => ({ t: how('Води пальцем по правій половині екрана, щоб роздивлятися навколо. Можна дивитися й угору, на куполи.', 'Затисни кнопку мишки й води нею, щоб роздивлятися навколо.') }) },
+  { id: 'control', r: ['що (натиска|нажима)', '(як|какая) кнопк', 'кнопк[а-я]* .'], k: ['натиска', 'керуван', 'управлен', 'кнопк', 'клавіш', 'джойстик', 'ходит', 'ходити'], a: () => ({ t: how('Пішки: ліва половина екрана — рух, права — камера. Жовта кнопка внизу праворуч — дія: поговорити, сісти в авто, зайти.\nУ машині: праворуч кермо, ліворуч газ і гальмо.', 'Пішки: WASD або стрілки — рух, Shift — біг, пробіл — стрибок, E — дія, M — мапа, C — моє авто, мишка — камера.\nУ машині: W — газ, S — гальмо, A і D — кермо, R — назад, пробіл — ручник.'), more: ['Як кермувати?', 'Як бігати?'] }) },
+  { id: 'savep', k: ['зберіг', 'збереж', 'прогрес', 'сохран', 'зберег'], a: () => ({ t: 'Гра зберігається сама: гроші, речі, квартири, місце на мапі, завдання й робота. Перегони після виходу треба починати спочатку.\nПрогрес прив\'язаний до цього браузера. Не очищай його дані, інакше все зникне. На іншому пристрої гра почнеться з нуля.' }) },
+  { id: 'reset', r: ['(почати|начать) .*(спочатку|заново|сначала|нуля)', '(скину|сброс|обнул)[а-я]*'], a: () => ({ t: 'Кнопки «почати спочатку» в грі немає. Якщо очистити дані сайту в браузері, усе почнеться з нуля, але повернути старе вже не можна. Ім\'я теж може лишитися зайнятим.' }) },
+  { id: 'sound', k: ['звук', 'музик', 'гучн', 'тихо'], a: () => ({ t: 'Звук вмикається й вимикається кнопкою «Звук» угорі ліворуч, коли ти в Києві. Музики в грі поки немає, лише двигун, монети й сигнали.' }) },
+  { id: 'lag', k: ['лага', 'лагу', 'лаг', 'гальмує', 'тормозит', 'висне', 'зависа', 'глюч', 'фпс', 'fps'], a: () => ({ t: 'Якщо гра гальмує:\n1. Закрий інші вкладки й програми.\n2. Онови сторінку.\n3. На телефоні вимкни режим енергозбереження й постав його на зарядку.\nЯкщо не допомогло, скажи власнику гри, який у тебе телефон.' }) },
+  { id: 'army', k: ['армі', 'танк', 'войн'], r: ['режим'], a: () => ({ t: 'Режим «Армія» ще не готовий, кнопка поки нічого не відкриває. А в Києві вже є чим зайнятися!', more: ['Що мені робити?'] }) },
+  { id: 'soon', k: ['нового', 'скоро', 'оновлен', 'обновл', 'новеньк'], a: () => ({ t: 'За кнопкою «Скоро…» ховається сюрприз. Що саме, не знаю навіть я!' }) },
+  { id: 'die', r: ['(^| )(померти|вмерти|загину|убит|вбит|умерет)[а-я]*', '(^| )(бити|битися|битись|стріля|дратис|драка|стреля)[а-я]*'], k: ['поліц', 'зброя', 'зброю', 'пістол', 'оруж'], a: () => ({ t: 'У Києві мирно: тут не можна загинути, битися чи стріляти, і поліції теж немає. Можна їздити, працювати, гуляти й купувати круті речі.' }) },
+  { id: 'peds', k: ['перехож', 'люди', 'прохож', 'боти', 'трафік', 'нпс', 'npc'], a: () => ({ t: 'Звичайні перехожі просто гуляють, поговорити можна лише з тими, у кого над головою жовтий знак оклику. Машини, що їдуть самі, зупиняються перед тобою.' }) },
+  { id: 'device', k: ['компютер', 'ноутбук', 'телефон', 'айфон', 'андроїд', 'планшет', 'пк', 'браузер', 'завантажит', 'скачат', 'встановит'], a: () => ({ t: 'Гра працює в браузері на телефоні, планшеті й комп\'ютері. Встановлювати нічого не треба, досить посилання.\nНа телефоні керуєш пальцями, на комп\'ютері клавіатурою й мишкою. Прогрес у кожному браузері свій.', more: ['Яке керування?', 'Чи зберігається прогрес?'] }) },
+  { id: '?', w: 9, r: ['(фільм|кіно|домашк|домашн[а-я]* завдан|урок|президент|анекдот|вірш|рівнян|столиц|рецепт|математик|тікток|ютуб|політик)[а-я]*', 'скільки буде'], a: () => ({ t: 'Тут я не помічник: знаю лише про гру «Тусовка UA». Зате про неї питай що завгодно!', more: ['Що мені робити?', 'Як купити квартиру?', 'Як заробити гроші?', 'Яке керування?'] }) },
+  { id: 'time', k: ['ніч', 'ночь', 'погод', 'дощ', 'сніг', 'зим'], a: () => ({ t: 'У грі завжди сонячний день. Ночі, дощу й снігу поки немає.' }) },
+  { id: 'creator', r: ['(хто|кто) (тебе |тебя |цю |эту )?(створив|зробив|придумав|автор|сделал|создал)'], k: ['автор', 'розробник'], a: () => ({ t: 'Гру придумав власник цього посилання разом зі своїм помічником Claude. Маєш ідею? Напиши її в загальний чат!' }) }
+];
+// слова й шаблони готуємо один раз
+for (const t of TOPICS) { t.K = (t.k || []).map(N); t.S = (t.s || []).map(N); t.R = (t.r || []).map(s => new RegExp(N(s), 'u')); }
+const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else if (a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; } else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; };
+const EXACT = new Set(['кит', 'кот', 'мат', 'газ', 'дом', 'дим', 'чит', 'чат', 'хат', 'лаг', 'биг', 'ник', 'хак', 'гид', 'бот', 'мап', 'ниц', 'зим', 'мост', 'мист', 'карт', 'мист', 'ници', 'автор', 'парк', 'корпус', 'дуг'].map(N));
+const ends = /^(а|у|и|е|ом|ем|ам|ами|ах|ов|ив|ею|ою|ик|ку|ка|ки|ци|ци|о|ю|я|ти|и|ок|ику)?$/;
+function hit(tok, st) { if (st.includes(' ')) return 0; if (tok.startsWith(st)) return EXACT.has(st) || st.length < 4 ? (ends.test(tok.slice(st.length)) ? 1 : 0) : 1; if (st.length >= 5 && tok.length >= 5 && tok[0] === st[0] && (near(tok.slice(0, st.length), st) || near(tok.slice(0, st.length + 1), st) || near(tok.slice(0, st.length - 1), st))) return .75; return 0; }
+function rank(q) {
+  const s = N(q).replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim(), T = s.split(' '); return TOPICS.map((t, i) => { let v = 0; for (const r of t.R) if (r.test(s)) { v += t.w || 7; break; } let n = 0; for (const k of t.K) { const h = k.includes(' ') ? (s.includes(k) ? 1.3 : 0) : Math.max(...T.map(w => hit(w, k))); if (h) { v += n++ ? h : h * 4; } } if (v) for (const k of t.S) if (T.some(w => w.startsWith(k))) v += .4; return { t, v: v - i * .001 }; }).filter(x => x.v > 2.5).sort((a, b) => b.v - a.v);
+}
+const LAT = "qwertyuiop[]asdfghjkl;'zxcvbnm,.", CYR = 'йцукенгшщзхїфівапролджєячсмитьбю';
+let last = null;
+function answer(q) {
+  const n = N(q);
+  if (/(хочу|хочеться|думаю) (померти|вмерти|умереть)|не хочу жити|не хочу жит|самогуб|суицид|суицыд|(вбити|убить|порізати|порезать) себе|накласти на себе/.test(n) || new RegExp(N('(хочу|хочеться) (померти|вмерти|умереть)|не хочу жити|самогуб|(вбити|убить|порізати|порезать) себе')).test(n)) return { id: 'care', t: 'Стій, це важливіше за гру. Мені шкода, що тобі зараз так важко. Я лише програма й не зможу допомогти як слід, але жива людина зможе.\nБудь ласка, просто зараз скажи про це дорослому, якому довіряєш. Якщо є небезпека, телефонуй 112. Ти не маєш бути з цим наодинці.' };
+  let L = rank(q); if (!L.length && /^[a-z\[\];',. ?!]+$/i.test(q)) L = rank([...q.toLowerCase()].map(c => { const i = LAT.indexOf(c); return i < 0 ? c : CYR[i]; }).join(''));
+  if ((!L.length || (L[0].v < 4 && last)) && last && new RegExp(N('^(а )?(скільки|де|як|чому|що далі|ще|а|сколько|где|почему|детальн|поясни|розкажи|не розумі)')).test(n) && n.length < 34) return { id: last.id, ...last.a() };
+  if (!L.length) return { id: '?', t: 'Гм, цього я не зрозумів. Я знаю лише про гру «Тусовка UA». Спробуй спитати інакше або вибери запитання:', more: ['Що мені робити?', 'Як купити квартиру?', 'Як заробити гроші?', 'Яке керування?'] };
+  last = L[0].t; return { id: last.id, ...last.a() };
+}
+
+// ---------- вікно розмови ----------
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }, log = $('vLog'); let on = false, inGame = false, started = false, timer = 0;
+function say(text, mine, r) {
+  const b = el('div', mine ? 'vm my' : 'vm', text); log.append(b);
+  if (r && r.go) { const g = el('button', 'vgo', `Показати дорогу: ${r.go.n}`); g.type = 'button'; g.onclick = () => { const now = GM().running() && !GM().inside(); GM().way({ ...r.go }); if (inGame && now) close(); else if (inGame) say('Готово! Вийди на вулицю, і стрілка поведе до місця.'); else say('Готово! Зайди в «Київ Online», і стрілка вже вестиме до місця.'); }; b.append(g); }
+  log.scrollTop = 1e9; return b;
+}
+function chips(list) { $('vMore').replaceChildren(...list.map(q => { const b = el('button', '', q); b.type = 'button'; b.onclick = () => ask(q); return b; })); }
+function ask(q) {
+  q = q.trim().slice(0, 200); if (!q) return; say(q, true); $('vI').value = ''; const dots = el('div', 'vm dots', 'Василь думає…'); log.append(dots); log.scrollTop = 1e9; clearTimeout(timer); const r = answer(q);
+  timer = setTimeout(() => { log.querySelectorAll('.dots').forEach(d => d.remove()); const b = say(r.t, false, r); if (b.offsetHeight > log.clientHeight - 40) log.scrollTop = b.offsetTop - (log.clientHeight > 300 ? 60 : 4); if (r.id !== 'care') chips(r.more || ['Що мені робити?', 'Як заробити гроші?', 'Яке керування?']); else chips([]); }, 420);
+}
+function open(game) { on = true; inGame = !!game; if (game) GM().pause(true); $('vasW').hidden = false; if (!started) { started = true; const r = TOPICS[0].a(); say(r.t); chips(r.more); } if (!touch()) $('vI').focus(); else $('vBack').focus({ preventScroll: true }); }
+function close() { if (!on) return; on = false; $('vasW').hidden = true; if (inGame) GM().pause(false); inGame = false; }
+$('vF').onsubmit = e => { e.preventDefault(); ask($('vI').value); }; $('vBack').onclick = close; $('vasyl').onclick = () => open(false); $('askV').onclick = () => open(true);
+addEventListener('keydown', e => { if (on && e.code === 'Escape') { e.stopImmediatePropagation(); close(); } }, true);
+window.VAS = { get on() { return on; }, answer, open, close, ids: TOPICS.map(t => t.id), forget() { last = null; }, topics: TOPICS };
 })();
 
 </script>
